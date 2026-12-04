@@ -1,0 +1,10 @@
+// Positions d'affichage du domaine fictif D1 (identifiant;x;y), utilisées seulement par la GUI
+S1;100;560
+S2;260;450
+S3;200;110
+S4;420;260
+S5;600;170
+S6;700;360
+S7;830;80
+S8;480;430
+S9;300;320

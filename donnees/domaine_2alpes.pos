@@ -1,0 +1,19 @@
+// Positions d'affichage du domaine D3 inspiré des 2 Alpes (identifiant;x;y), utilisées seulement par la GUI
+V1;300;600
+V2;120;690
+V3;230;440
+M1;40;470
+M2;60;340
+T1;450;420
+T2;330;310
+T3;520;240
+T4;620;330
+J1;800;290
+J2;910;400
+J3;720;470
+G1;880;90
+G2;1030;20
+G3;600;20
+G4;710;140
+G5;1040;280
+G6;930;190

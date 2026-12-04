@@ -1,0 +1,89 @@
+// SnowRide - Jeu de données D3 : domaine inspiré des 2 Alpes
+// Données SIMPLIFIÉES : les noms reprennent des lieux de la station, mais le tracé,
+// les altitudes (arrondies), les durées et les débits sont choisis par nous.
+// Unités : altitudes et longueurs en mètres, durées en minutes, débits en skieurs par heure
+#DOMAINE
+// nom
+Les 2 Alpes (simplifié)
+#SECTEURS
+// nom
+Village
+Pied Moutet
+Toura
+Jandri
+Glacier
+#SOMMETS
+// identifiant;nom;altitude;secteur;basStation
+V1;Front de neige des 2 Alpes;1650;Village;OUI
+V2;Venosc;1000;Village;OUI
+V3;Belvédère du Village;1850;Village;NON
+M1;Mi-pente du Pied Moutet;1900;Pied Moutet;NON
+M2;Sommet du Pied Moutet;2100;Pied Moutet;NON
+T1;Croisement de la Toura;2050;Toura;NON
+T2;Haut du Diable;2400;Toura;NON
+T3;Haut de la Toura;2550;Toura;NON
+T4;Lac du Plan;2300;Toura;NON
+J1;Jandri 2600;2600;Jandri;NON
+J2;Les Crêtes;2350;Jandri;NON
+J3;Bas de Jandri;2200;Jandri;NON
+G1;Glacier 3200;3200;Glacier;NON
+G2;Dôme de la Lauze;3400;Glacier;NON
+G3;Haut du Glacier;3550;Glacier;NON
+G4;Plateau du Glacier;3000;Glacier;NON
+G5;Bas du Glacier;2800;Glacier;NON
+G6;Bas du Snowpark;2950;Glacier;NON
+#PISTES
+// identifiant;nom;départ;arrivée;niveau;type;longueur;duréeNominale;damée;état
+P1;Retour Belvédère;V3;V1;VERTE;DAMEE;900;4;OUI;OUVERT
+P2;Piste de Venosc;V1;V2;ROUGE;DAMEE;3500;12;OUI;OUVERT
+P3;Moutet Bleue;M2;M1;BLEUE;DAMEE;1000;4;OUI;OUVERT
+P4;Bosses du Moutet;M2;M1;NOIRE;BOSSES;700;3;NON;OUVERT
+P5;Mi-pente;M1;V1;VERTE;DAMEE;1200;5;OUI;OUVERT
+P6;Face du Moutet;M2;V1;ROUGE;DAMEE;1500;5;OUI;OUVERT
+P7;Descente du Diable;T2;T1;BLEUE;DAMEE;1600;6;OUI;OUVERT
+P8;Retour Village;T1;V1;BLEUE;DAMEE;2500;9;OUI;OUVERT
+P9;Combe de la Toura;T3;T4;ROUGE;DAMEE;1100;5;OUI;OUVERT
+P10;Toura Bleue;T3;T1;BLEUE;DAMEE;2000;7;OUI;OUVERT
+P11;Lac du Plan;T4;T1;VERTE;DAMEE;1400;6;OUI;OUVERT
+P12;Vallon du Diable;T2;V3;ROUGE;DAMEE;2200;7;OUI;OUVERT
+P13;Les Crêtes;J1;J2;BLEUE;DAMEE;1500;5;OUI;OUVERT
+P14;Jandri Rouge;J1;J3;ROUGE;DAMEE;1800;6;OUI;OUVERT
+P15;Plateau de Jandri;J2;J3;VERTE;DAMEE;900;4;OUI;OUVERT
+P16;Liaison Toura;J3;T1;VERTE;LIAISON_PLATE;1200;5;OUI;OUVERT
+P17;Liaison du Lac;J2;T4;VERTE;LIAISON_PLATE;700;2;OUI;OUVERT
+P18;Balcon de Jandri;J1;T3;BLEUE;DAMEE;800;3;OUI;OUVERT
+P19;Glacier Bleue;G1;G4;BLEUE;DAMEE;1500;5;OUI;OUVERT
+P20;Dôme Verte;G2;G1;VERTE;DAMEE;1300;5;OUI;OUVERT
+P21;Haut Glacier;G3;G4;ROUGE;DAMEE;2000;6;OUI;OUVERT
+P22;Plateau;G4;G5;BLEUE;DAMEE;1300;5;OUI;OUVERT
+P23;Retour Jandri;G5;J1;ROUGE;DAMEE;1600;5;OUI;OUVERT
+P24;Snowpark;G4;G6;BLEUE;SNOWPARK;500;3;OUI;OUVERT
+P25;Sortie Snowpark;G6;G5;BLEUE;DAMEE;900;3;OUI;OUVERT
+#REMONTEES
+// identifiant;nom;départ;arrivée;type;longueur;duréeMontée;tempsAttente;descenteAutorisée;état;débit
+R1;Jandri Express 1;V1;J1;TELECABINE;3600;12;6;OUI;OUVERT;2800
+R2;Télécabine du Diable;V1;T2;TELECABINE;2600;9;5;NON;OUVERT;2400
+R3;Télécabine de Venosc;V2;V1;TELECABINE;2800;8;4;OUI;OUVERT;1200
+R4;Télésiège du Belvédère;V1;V3;TELESIEGE;800;5;2;NON;OUVERT;2000
+R5;Télésiège du Pied Moutet;V1;M2;TELESIEGE;1400;7;3;NON;OUVERT;1800
+R6;Téléski du Moutet;M1;M2;TELESKI;700;4;1;NON;OUVERT;900
+R7;Télésiège de la Toura;T1;T3;TELESIEGE;1800;8;3;NON;OUVERT;2200
+R8;Télésiège du Lac du Plan;T4;J1;TELESIEGE;1300;6;3;NON;OUVERT;1500
+R9;Télésiège des Crêtes;J3;J1;TELESIEGE;1500;7;3;NON;OUVERT;2400
+R10;Téléski de Jandri;J2;J1;TELESKI;900;5;2;NON;OUVERT;1000
+R11;Jandri Express 2;J1;G1;TELECABINE;3000;10;8;OUI;OUVERT;1500
+R12;Télésiège du Dôme;G1;G2;TELESIEGE;800;5;3;NON;OUVERT;1800
+R13;Téléski du Glacier;G4;G3;TELESKI;1600;8;2;NON;OUVERT;1200
+R14;Télésiège de la Lauze;G5;G2;TELESIEGE;1800;9;2;NON;OUVERT;2000
+R15;Tapis du Snowpark;G6;G4;TAPIS;300;3;1;NON;OUVERT;600
+#SERVICES
+// sommet;type;nom;état
+V1;SANITAIRES;Sanitaires du front de neige;OUVERT
+V1;SALLE_HORS_SAC;Salle hors-sac du village;OUVERT
+V1;POSTE_DE_SECOURS;Poste de secours du village;OUVERT
+V2;SANITAIRES;Sanitaires de Venosc;OUVERT
+T1;SANITAIRES;Sanitaires de la Toura;OUVERT
+J1;POSTE_DE_SECOURS;Poste de secours de Jandri;OUVERT
+J1;SALLE_HORS_SAC;Salle hors-sac de Jandri;OUVERT
+G1;POSTE_DE_SECOURS;Poste de secours du Glacier;OUVERT
+G1;SANITAIRES;Sanitaires du Glacier;FERME
