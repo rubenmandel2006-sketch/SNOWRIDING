@@ -1,0 +1,18 @@
+// SnowRide - Jeu de données D0 : domaine sans remontée (cas limite des indicateurs)
+#DOMAINE
+Domaine sans remontée
+#SECTEURS
+Unique
+#SOMMETS
+// identifiant;nom;altitude;secteur;basStation
+S1;Bas de station;1200;Unique;OUI
+S2;Sommet;1500;Unique;NON
+S3;Mi-pente;1350;Unique;NON
+#PISTES
+// identifiant;nom;départ;arrivée;niveau;type;longueur;duréeNominale;damée;état
+P1;Piste haute;S2;S3;BLEUE;DAMEE;800;3;OUI;OUVERT
+P2;Piste basse;S3;S1;VERTE;DAMEE;700;3;OUI;OUVERT
+#REMONTEES
+// identifiant;nom;départ;arrivée;type;longueur;duréeMontée;tempsAttente;descenteAutorisée;état;débit
+#SERVICES
+// sommet;type;nom;état

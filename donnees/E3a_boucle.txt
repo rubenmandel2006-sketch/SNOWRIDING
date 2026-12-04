@@ -1,0 +1,49 @@
+// SnowRide - fichier volontairement faux E3a : remontée R6 de S4 vers S4 (ligne 41)
+// Unités : altitudes et longueurs en mètres, durées en minutes, débits en skieurs par heure
+#DOMAINE
+// nom
+Domaine fictif SnowRide
+#SECTEURS
+// nom
+Village
+Altitude
+#SOMMETS
+// identifiant;nom;altitude;secteur;basStation
+S1;Bas de station;1200;Village;OUI
+S2;Croisement Forêt;1500;Village;NON
+S3;Grand Pic;2100;Altitude;NON
+S4;Col des Marmottes;1800;Altitude;NON
+S5;Haut des Marmottes;2000;Altitude;NON
+S6;Bas du Glacier;1700;Altitude;NON
+S7;Haut du Glacier;2300;Altitude;NON
+S8;Lac Blanc;1600;Village;NON
+S9;Haut du Lac;1900;Village;NON
+#PISTES
+// identifiant;nom;départ;arrivée;niveau;type;longueur;duréeNominale;damée;état
+P1;Les Crêtes;S3;S4;BLEUE;DAMEE;1500;6;OUI;OUVERT
+P2;Le Couloir;S3;S4;NOIRE;BOSSES;900;4;NON;OUVERT
+P3;La Combe;S5;S6;ROUGE;DAMEE;1200;5;OUI;OUVERT
+P4;Les Marmottes;S5;S4;VERTE;DAMEE;1100;4;OUI;OUVERT
+P5;Le Mur;S7;S6;NOIRE;DAMEE;700;3;OUI;OUVERT
+P6;Grande Traversée;S7;S8;ROUGE;DAMEE;2500;7;OUI;OUVERT
+P7;Les Sapins;S4;S8;BLEUE;DAMEE;1300;5;OUI;OUVERT
+P8;Liaison Glacier;S6;S8;VERTE;LIAISON_PLATE;600;3;OUI;OUVERT
+P9;Retour Lac;S8;S2;BLEUE;DAMEE;500;2;OUI;OUVERT
+P10;Clairière;S9;S2;VERTE;DAMEE;1000;4;OUI;OUVERT
+P11;Forêt;S2;S1;VERTE;DAMEE;1400;5;OUI;OUVERT
+#REMONTEES
+// identifiant;nom;départ;arrivée;type;longueur;duréeMontée;tempsAttente;descenteAutorisée;état;débit
+R1;Télécabine Grand Pic;S1;S3;TELECABINE;2500;8;5;OUI;OUVERT;1800
+R2;Télésiège Marmottes;S4;S5;TELESIEGE;1000;6;3;NON;OUVERT;2000
+R3;Téléski Glacier;S6;S7;TELESKI;1200;7;2;NON;OUVERT;900
+R4;Télésiège du Lac;S8;S9;TELESIEGE;900;5;2;NON;OUVERT;1200
+R5;Télésiège Forêt;S2;S4;TELESIEGE;800;4;1;NON;OUVERT;1500
+R6;Téléski Boucle;S4;S4;TELESKI;300;2;1;NON;OUVERT;600
+#SERVICES
+// sommet;type;nom;état
+S1;SANITAIRES;Sanitaires du village;OUVERT
+S1;SALLE_HORS_SAC;Salle hors-sac du village;OUVERT
+S1;POSTE_DE_SECOURS;Poste de secours du village;OUVERT
+S3;POSTE_DE_SECOURS;Poste de secours du Grand Pic;OUVERT
+S8;SANITAIRES;Sanitaires du Lac Blanc;OUVERT
+S8;SALLE_HORS_SAC;Salle hors-sac du Lac Blanc;OUVERT
