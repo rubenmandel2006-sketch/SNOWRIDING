@@ -16,11 +16,6 @@ import model.Liaison;
 import model.Remontee;
 import model.Sommet;
 
-/**
- * Calcul de saturation du domaine (flux maximal et goulots d'étranglement) :
- * flot maximal et coupe minimale par Edmonds-Karp, indice de saturation, remontées critiques.
- * Utilise l'algorithme d'Edmonds-Karp pour trouver le débit maximum vers une zone.
- */
 public class AnalyseSaturation {
     private final DomaineSkiable domaine;
     private FiltreArcs filtre;
@@ -32,7 +27,6 @@ public class AnalyseSaturation {
     private int totalPassages;
     private int debitTotal;
 
-    /** Un pas d'une chaîne augmentante : un arc pris dans le sens avant ou arrière. */
     private static class Pas {
         private final Arc arc;
         private final boolean avant;
@@ -43,12 +37,6 @@ public class AnalyseSaturation {
         }
     }
 
-    /**
-     * Prépare l'analyse. La capacité « infinie » des pistes vaut la somme des débits
-     * de tous les arcs de remontée (redescentes comprises) + 1 : une piste ne limite jamais le flot.
-     * @param domaine le domaine actif
-     * @param filtre filtre des arcs (état réel + fermetures simulées)
-     */
     public AnalyseSaturation(DomaineSkiable domaine, FiltreArcs filtre) {
         this.domaine = domaine;
         this.filtre = filtre;
@@ -61,7 +49,6 @@ public class AnalyseSaturation {
         this.infini = somme + 1;
     }
 
-    /** Capacité utilisée pour le flot : le débit, ou la grande valeur pour une piste. */
     private int cap(Arc a) {
         return a.estPiste() ? infini : a.capacite();
     }
@@ -71,14 +58,6 @@ public class AnalyseSaturation {
         return f == null ? 0 : f; // un arc absent de la table a un flux de 0
     }
 
-    /**
-     * Flot maximal des sources vers les cibles (Edmonds-Karp). Le flux est créé à chaque calcul :
-     * le modèle n'est pas modifié.
-     * @param sources bas de station (super-source implicite)
-     * @param cibles sommets de la zone étudiée (super-puits implicite)
-     * @param f filtre des arcs
-     * @return le nombre maximal de skieurs par heure qui peuvent atteindre la zone
-     */
     public int fluxMax(List<Sommet> sources, Set<Sommet> cibles, FiltreArcs f) {
         for (Sommet s : sources) {
             if (cibles.contains(s)) {
@@ -113,10 +92,6 @@ public class AnalyseSaturation {
         return total;
     }
 
-    /**
-     * BFS dans le graphe résiduel, parti de toutes les sources à la fois.
-     * @return la chaîne vers le premier sommet de la zone atteint, ou null (atteints est alors rempli)
-     */
     private List<Pas> chaineAugmentante(List<Sommet> sources, Set<Sommet> cibles) {
         Set<Sommet> vus = new LinkedHashSet<>(sources);
         ArrayDeque<Sommet> file = new ArrayDeque<>(sources);
@@ -153,10 +128,6 @@ public class AnalyseSaturation {
         return null;
     }
 
-    /**
-     * Coupe minimale du dernier calcul : arcs utilisables qui sortent des sommets atteints au dernier BFS.
-     * @return les remontées de la coupe (une redescente compte pour sa remontée)
-     */
     public List<Remontee> coupeMinimale() {
         List<Remontee> res = new ArrayList<>();
         for (Arc a : domaine.getArcs()) {
@@ -170,4 +141,78 @@ public class AnalyseSaturation {
         }
         return res;
     }
+
+    public Map<Remontee, Double> indicesSaturation(FiltreArcs f) {
+        this.filtre = f;
+        Criteres c = Criteres.parDefaut();
+        passages = new LinkedHashMap<>();
+        debitTotal = 0;
+        for (Remontee r : remonteesOuvertes()) {
+            passages.put(r, 0);
+            debitTotal += r.getDebit();
+        }
+        for (Sommet a : domaine.getSommets()) {
+            Dijkstra d = new Dijkstra(f, c);
+            d.calculer(a, null); // tous les chemins depuis A
+            for (Sommet b : d.getSommetsFixes()) {
+                if (b == a) {
+                    continue;
+                }
+                Set<Remontee> vues = new HashSet<>();
+                for (Arc arc : d.chemin(b)) {
+                    if (!arc.estPiste() && !arc.isRedescente()) {
+                        vues.add((Remontee) arc.getLiaison()); // une seule fois par chemin
+                    }
+                }
+                for (Remontee r : vues) {
+                    passages.put(r, passages.get(r) + 1);
+                }
+            }
+        }
+        totalPassages = 0;
+        for (int n : passages.values()) {
+            totalPassages += n;
+        }
+        Map<Remontee, Double> indices = new LinkedHashMap<>();
+        if (totalPassages == 0) {
+            return indices; // domaine sans remontée : pas de division par zéro
+        }
+        for (Remontee r : passages.keySet()) {
+            double partTrajets = (double) passages.get(r) / totalPassages;
+            double partDebit = (double) r.getDebit() / debitTotal;
+            indices.put(r, partTrajets / partDebit);
+        }
+        return indices;
+    }
+
+    public Set<Remontee> remonteesCritiques() {
+        AnalyseAccessibilite acc = new AnalyseAccessibilite(domaine);
+        int avant = acc.atteignablesDepuisBas(filtre).size();
+        Set<Remontee> res = new LinkedHashSet<>();
+        for (Remontee r : remonteesOuvertes()) {
+            Set<Liaison> fermees = filtre.getFermeturesSimulees();
+            fermees.add(r);
+            if (acc.atteignablesDepuisBas(new FiltreArcs(fermees)).size() < avant) {
+                res.add(r);
+            }
+        }
+        return res;
+    }
+
+    private List<Remontee> remonteesOuvertes() {
+        List<Remontee> res = new ArrayList<>();
+        for (Remontee r : domaine.getRemontees()) {
+            if (r.estOuverte() && !filtre.estFermeeEnSimulation(r)) {
+                res.add(r);
+            }
+        }
+        return res;
+    }
+
+    public int getInfini() { return infini; }
+    public List<String> getChainesTrouvees() { return chainesTrouvees; }
+    public Map<Remontee, Integer> getPassages() { return passages; }
+    public int getTotalPassages() { return totalPassages; }
+    public int getDebitTotal() { return debitTotal; }
+    public FiltreArcs getFiltre() { return filtre; }
 }
