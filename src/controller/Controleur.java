@@ -505,4 +505,488 @@ public class Controleur {
         String r = vue.lireTexte("Retour au point de départ ? (O/N) : ");
         rechercherParcours(a, type, valeur, r.equalsIgnoreCase("O"), criteres);
     }
+
+    private void afficherAucunChemin(AucunCheminException e) {
+        StringBuilder sb = new StringBuilder(e.getCode() + " : " + e.getMessage());
+        if (!e.getSommetsAccessibles().isEmpty() && e.getCode().equals("ERR5")) {
+            List<String> ids = new ArrayList<>();
+            for (Sommet s : e.getSommetsAccessibles()) ids.add(s.getIdentifiant());
+            sb.append(" Points accessibles depuis le départ : ").append(String.join(", ", ids)).append(".");
+        }
+        vue.afficherErreur(sb.toString());
+        if (e.getCheminAlternatif() != null) {
+            if (e.getCode().equals("ERR8")) {
+                vue.afficherMessage("Parcours de repli vers le bas de station le plus proche (H22) :");
+            } else {
+                vue.afficherMessage("Chemin de secours proposé, à vos risques (voir avertissements) :");
+            }
+            vue.afficherItineraire((Itineraire) e.getCheminAlternatif());
+        } else if (e.getCode().equals("ERR8")) {
+            vue.afficherMessage("Aucun bas de station n'est atteignable depuis ce point : contactez le poste de secours.");
+        }
+    }
+
+    /**
+     * Ouvre la session gestionnaire si le mot de passe est bon.
+     * @param motDePasse mot de passe saisi
+     * @return vrai si la connexion réussit
+     */
+    public boolean connecterGestionnaire(String motDePasse) {
+        if (MOT_DE_PASSE.equals(motDePasse)) {
+            modeGestionnaire = true;
+            vue.afficherMessage("Connexion gestionnaire réussie.");
+            return true;
+        }
+        vue.afficherErreur("Mot de passe incorrect : accès gestionnaire refusé (ERR11).");
+        return false;
+    }
+
+    /** Ferme la session gestionnaire. */
+    public void deconnecter() {
+        modeGestionnaire = false;
+    }
+
+    private boolean verifierGestionnaire() {
+        if (!modeGestionnaire) {
+            vue.afficherErreur("Action réservée au gestionnaire : connectez-vous d'abord.");
+            return false;
+        }
+        return verifierDomaine();
+    }
+
+    /**
+     * Ouvre ou ferme une liaison, puis affiche l'étude d'accessibilité.
+     * @param id identifiant de la piste ou de la remontée
+     * @param e nouvel état
+     * @return vrai si l'état a changé
+     */
+    public boolean changerEtat(String id, Etat e) {
+        if (!verifierGestionnaire()) {
+            return false;
+        }
+        Liaison l = domaineActif.getLiaison(id);
+        if (l == null) {
+            vue.afficherErreur("Liaison « " + id + " » inconnue (ERR11).");
+            return false;
+        }
+        AnalyseAccessibilite acc = new AnalyseAccessibilite(domaineActif);
+        RapportAccessibilite avant = acc.analyser(new HashSet<>());
+        l.setEtat(e);
+        vue.afficherMessage(id + " (" + l.getNom() + ") est maintenant " + (e == Etat.OUVERT ? "OUVERTE" : "FERMÉE") + ".");
+        vue.afficherRapport(acc.analyser(new HashSet<>()), avant);
+        alerteBorneFaite = false;
+        verifierBorne();
+        return true;
+    }
+
+    /**
+     * Ouvre ou ferme un service.
+     * @param idSommet sommet du service
+     * @param t type de service
+     * @param e nouvel état
+     * @return vrai si un service a été trouvé
+     */
+    public boolean changerEtatService(String idSommet, TypeService t, Etat e) {
+        if (!verifierGestionnaire()) {
+            return false;
+        }
+        Sommet s = sommet(idSommet);
+        if (s == null) {
+            return false;
+        }
+        for (Service sv : s.getServices()) {
+            if (sv.getType() == t) {
+                sv.setEtat(e);
+                vue.afficherMessage(sv.getNom() + " : " + e + ".");
+                return true;
+            }
+        }
+        vue.afficherErreur("Pas de service " + t + " en " + idSommet + ".");
+        return false;
+    }
+
+    private void demanderEtatService() {
+        String id = vue.lireTexte("Sommet du service : ");
+        String t = vue.lireTexte("Service [1 SANITAIRES, 2 SALLE_HORS_SAC, 3 POSTE_DE_SECOURS] : ");
+        TypeService ts = lireTypeService(t);
+        if (ts == null) {
+            return;
+        }
+        Etat e = lireEtat(vue.lireTexte("Nouvel état [O = ouvrir, F = fermer] : "));
+        if (e != null) {
+            changerEtatService(id, ts, e);
+        }
+    }
+
+    /**
+     * Modifie le temps d'attente d'une remontée.
+     * @param id identifiant de la remontée
+     * @param t nouveau temps en minutes
+     */
+    public void modifierTempsAttente(String id, double t) {
+        if (!verifierGestionnaire()) {
+            return;
+        }
+        Liaison l = domaineActif.getLiaison(id);
+        if (!(l instanceof Remontee)) {
+            vue.afficherErreur("Remontée « " + id + " » inconnue (ERR11).");
+            return;
+        }
+        try {
+            ((Remontee) l).setTempsAttente(t);
+            vue.afficherMessage(String.format(Locale.FRANCE, "Temps d'attente de %s : %.1f min.", id, t));
+        } catch (IllegalArgumentException e) {
+            vue.afficherErreur(e.getMessage() + " (ERR11).");
+        }
+    }
+
+    /**
+     * Modifie le débit d'une remontée. Une valeur &lt;= 0 est refusée.
+     * @param id identifiant de la remontée
+     * @param d nouveau débit
+     */
+    public void modifierDebit(String id, int d) {
+        if (!verifierGestionnaire()) {
+            return;
+        }
+        Liaison l = domaineActif.getLiaison(id);
+        if (!(l instanceof Remontee)) {
+            vue.afficherErreur("Remontée « " + id + " » inconnue (ERR11).");
+            return;
+        }
+        Remontee r = (Remontee) l;
+        try {
+            r.setDebit(d);
+            vue.afficherMessage("Débit de " + id + " : " + d + " skieurs/h.");
+        } catch (IllegalArgumentException e) {
+            vue.afficherErreur("ERR12 : " + e.getMessage() + ". Débit inchangé : " + r.getDebit() + " skieurs/h.");
+        }
+    }
+
+    /**
+     * Simule la fermeture de liaisons et affiche le rapport avant / après.
+     * L'état réel ne change pas.
+     * @param ids identifiants des liaisons
+     * @return le rapport après fermeture, ou null si un identifiant est inconnu
+     */
+    public RapportAccessibilite simulerFermeture(List<String> ids) {
+        if (!verifierGestionnaire()) {
+            return null;
+        }
+        Set<Liaison> aFermer = liaisons(ids);
+        if (aFermer == null) {
+            return null;
+        }
+        AnalyseAccessibilite acc = new AnalyseAccessibilite(domaineActif);
+        RapportAccessibilite avant = acc.analyser(new HashSet<>());
+        RapportAccessibilite apres = acc.analyser(aFermer);
+        vue.afficherRapport(apres, avant);
+        return apres;
+    }
+
+    /**
+     * Valide une simulation : ferme réellement les liaisons.
+     * @param ids identifiants des liaisons
+     */
+    public void validerFermeture(List<String> ids) {
+        if (!verifierGestionnaire()) {
+            return;
+        }
+        Set<Liaison> aFermer = liaisons(ids);
+        if (aFermer == null) {
+            return;
+        }
+        for (Liaison l : aFermer) {
+            l.setEtat(Etat.FERME);
+        }
+        vue.afficherMessage("Fermeture validée : " + String.join(", ", ids) + ".");
+    }
+
+    /**
+     * Analyse de saturation d'une zone sans simulation.
+     * @param idCible identifiant de sommet ou nom de secteur
+     */
+    public void analyserSaturation(String idCible) {
+        analyserSaturation(idCible, new ArrayList<>());
+    }
+
+    /**
+     * Analyse de saturation d'une zone, avec comparaison avant / après si des fermetures sont simulées.
+     * @param idCible identifiant de sommet ou nom de secteur
+     * @param aFermer identifiants des liaisons à fermer en simulation (vide = aucune)
+     */
+    public void analyserSaturation(String idCible, List<String> aFermer) {
+        if (!verifierGestionnaire()) {
+            return;
+        }
+        Set<Sommet> zone = zone(idCible);
+        if (zone == null) {
+            return;
+        }
+        for (Sommet s : zone) {
+            if (s.isBasStation()) {
+                vue.afficherErreur("La zone « " + idCible + " » contient un bas de station (" + s.getIdentifiant()
+                        + ") : le flux depuis les bas de station n'a pas de sens, pas de calcul.");
+                return;
+            }
+        }
+        Set<Liaison> fermees = liaisons(aFermer);
+        if (fermees == null) {
+            return;
+        }
+        RapportSaturation avant = construireRapport(idCible, zone, new FiltreArcs());
+        if (fermees.isEmpty()) {
+            vue.afficherRapportSaturation(avant);
+            return;
+        }
+        avant.setTitre("AVANT la fermeture simulée");
+        RapportSaturation apres = construireRapport(idCible, zone, new FiltreArcs(fermees));
+        apres.setTitre("APRÈS la fermeture simulée de " + String.join(", ", aFermer) + " (état réel inchangé)");
+        vue.afficherRapportSaturation(avant);
+        vue.afficherRapportSaturation(apres);
+    }
+
+    private RapportSaturation construireRapport(String idCible, Set<Sommet> zone, FiltreArcs f) {
+        AnalyseSaturation a = new AnalyseSaturation(domaineActif, f);
+        int flux = a.fluxMax(domaineActif.getBasStation(), zone, f);
+        List<Remontee> coupe = a.coupeMinimale();
+        Map<Remontee, Double> is = a.indicesSaturation(f);
+        Set<Remontee> critiques = a.remonteesCritiques();
+        List<Remontee> ordre = new ArrayList<>(a.getPassages().keySet());
+        String nomZone = idCible;
+        if (domaineActif.getSommet(idCible) != null) {
+            nomZone = decrire(domaineActif.getSommet(idCible));
+        } else {
+            nomZone = "secteur " + idCible;
+        }
+        RapportSaturation r = new RapportSaturation(nomZone, flux, coupe, is, a.getPassages(), a.getTotalPassages(),
+                a.getDebitTotal(), critiques, ordre);
+        if (ordre.isEmpty()) {
+            r.ajouterMessage("Aucune remontée ouverte dans le domaine : pas d'indice de saturation.");
+        } else if (a.getTotalPassages() == 0) {
+            r.ajouterMessage("Aucun trajet n'utilise de remontée (N = 0) : pas d'indice de saturation.");
+        }
+        if (flux == 0) {
+            r.ajouterMessage("Flux nul : la zone est inatteignable depuis les bas de station.");
+        }
+        return r;
+    }
+
+    /**
+     * Exporte l'état courant. Le fichier d'origine ne peut pas être écrasé.
+     * @param chemin fichier de destination
+     */
+    public void exporterEtat(String chemin) {
+        if (!verifierGestionnaire()) {
+            return;
+        }
+        if (chemin.isEmpty()) {
+            vue.afficherErreur("Nom de fichier vide (ERR11).");
+            return;
+        }
+        try {
+            new SauvegardeEtat().exporter(domaineActif, chemin);
+            vue.afficherMessage("État exporté dans " + chemin + ".");
+        } catch (IOException e) {
+            vue.afficherErreur(e.getMessage());
+        }
+    }
+
+    /** Recharge le fichier d'origine du domaine actif. */
+    public void reinitialiser() {
+        if (!verifierGestionnaire()) {
+            return;
+        }
+        String nom = domaineActif.getNom();
+        DomaineSkiable ancien = domaineActif;
+        if (chargerDomaine(domaineActif.getCheminFichier())) {
+            vue.afficherMessage("Domaine « " + nom + " » réinitialisé depuis " + ancien.getCheminFichier() + ".");
+        }
+    }
+
+    /**
+     * Change la borne de l'usager.
+     * @param id identifiant du sommet
+     */
+    public void choisirBorne(String id) {
+        Sommet s = sommet(id);
+        if (s != null) {
+            positionBorne = s;
+            vue.afficherMessage("Borne usager placée en " + decrire(s) + ".");
+            alerteBorneFaite = false;
+            verifierBorne();
+        }
+    }
+
+    /** Affiche une alerte une seule fois tant que la borne reste isolée. */
+    private void verifierBorne() {
+        if (positionBorne != null && new AnalyseAccessibilite(domaineActif).estIsole(positionBorne)) {
+            if (!alerteBorneFaite) {
+                alerteBorneIsolee();
+                alerteBorneFaite = true;
+            }
+        } else {
+            alerteBorneFaite = false;
+        }
+    }
+
+    /** Affiche une alerte prioritaire en indiquant le poste de secours le plus proche. */
+    private void alerteBorneIsolee() {
+        StringBuilder sb = new StringBuilder("ALERTE BORNE ISOLÉE (ERR7) : aucun arc sortant ouvert depuis "
+                + decrire(positionBorne) + ".");
+        List<String> postes = new ArrayList<>();
+        for (Service s : positionBorne.getServices()) {
+            if (s.getType() == TypeService.POSTE_DE_SECOURS && s.estOuvert()) postes.add(s.getNom() + " (ici, " + positionBorne + ")");
+        }
+        if (postes.isEmpty()) {
+            for (Service s : domaineActif.getServices()) {
+                if (s.getType() == TypeService.POSTE_DE_SECOURS && s.estOuvert()) {
+                    postes.add(s.getNom() + " (" + s.getSommet() + ")");
+                }
+            }
+        }
+        sb.append(" Poste de secours : ").append(postes.isEmpty() ? "aucun ouvert" : String.join(", ", postes)).append(".");
+        vue.afficherErreur(sb.toString());
+    }
+
+    // --- outils ---
+
+    private boolean verifierDomaine() {
+        if (domaineActif == null) {
+            vue.afficherErreur("Aucun domaine chargé : chargez d'abord un fichier.");
+            return false;
+        }
+        return true;
+    }
+
+    private Sommet sommet(String id) {
+        Sommet s = domaineActif.getSommet(id);
+        if (s == null) {
+            vue.afficherErreur("Sommet « " + id + " » inconnu dans le domaine « " + domaineActif.getNom() + " » (ERR11).");
+        }
+        return s;
+    }
+
+    private String lireSommetOuBorne(String quoi) {
+        String s = vue.lireTexte(quoi + " (identifiant, vide = borne " + (positionBorne == null ? "-" : positionBorne) + ") : ");
+        if (s.isEmpty() && positionBorne != null) {
+            return positionBorne.getIdentifiant();
+        }
+        return s;
+    }
+
+    private Set<Liaison> liaisons(List<String> ids) {
+        Set<Liaison> res = new LinkedHashSet<>();
+        for (String id : ids) {
+            Liaison l = domaineActif.getLiaison(id);
+            if (l == null) {
+                vue.afficherErreur("Liaison « " + id + " » inconnue (ERR11).");
+                return null;
+            }
+            res.add(l);
+        }
+        return res;
+    }
+
+    private Set<Sommet> zone(String id) {
+        if (domaineActif.getSommet(id) != null) {
+            Set<Sommet> z = new LinkedHashSet<>();
+            z.add(domaineActif.getSommet(id));
+            return z;
+        }
+        for (Secteur s : domaineActif.getSecteurs()) {
+            if (s.getNom().equalsIgnoreCase(id)) {
+                return new LinkedHashSet<>(s.getSommets());
+            }
+        }
+        vue.afficherErreur("Zone « " + id + " » inconnue : ni sommet ni secteur (ERR11).");
+        return null;
+    }
+
+    private List<String> lireListe(String texte) {
+        List<String> res = new ArrayList<>();
+        String t = texte.replace(";", ",").replace(" ", ",");
+        for (String s : t.split(",")) {
+            if (!s.trim().isEmpty()) {
+                res.add(s.trim());
+            }
+        }
+        return res;
+    }
+
+    private TypeService lireTypeService(String t) {
+        switch (t) {
+            case "1": return TypeService.SANITAIRES;
+            case "2": return TypeService.SALLE_HORS_SAC;
+            case "3": return TypeService.POSTE_DE_SECOURS;
+            default:
+                vue.afficherErreur("Type de service « " + t + " » invalide (ERR11).");
+                return null;
+        }
+    }
+
+    private Etat lireEtat(String e) {
+        if (e.equalsIgnoreCase("O")) return Etat.OUVERT;
+        if (e.equalsIgnoreCase("F")) return Etat.FERME;
+        vue.afficherErreur("État « " + e + " » invalide : O ou F attendu (ERR11).");
+        return null;
+    }
+
+    private String decrire(Sommet s) {
+        return s == null ? "-" : s.getIdentifiant() + " " + s.getNom() + " (" + s.getAltitude() + " m)";
+    }
+
+    private List<String> entete(String profil) {
+        List<String> l = new ArrayList<>();
+        l.add("SNOWRIDE - SYSTÈME DE GESTION & NAVIGATION SKI");
+        if (domaineActif == null) {
+            l.add("Domaine actif : aucun");
+        } else {
+            l.add("Domaine actif : " + domaineActif.getNom() + " (" + domaineActif.nbSommets() + " sommets | "
+                    + domaineActif.getPistes().size() + " pistes | " + domaineActif.getRemontees().size() + " remontées)");
+            l.add("État temps réel : " + domaineActif.nbPistesOuvertes() + "/" + domaineActif.getPistes().size()
+                    + " pistes ouvertes | " + domaineActif.nbRemonteesOuvertes() + "/" + domaineActif.getRemontees().size()
+                    + " remontées | débit ouvert " + domaineActif.debitTotalOuvert() + " skieurs/h");
+        }
+        l.add("[" + profil + "]");
+        return l;
+    }
+
+    // --- accesseurs ---
+
+    /**
+     * Renvoie le domaine actif, ou null.
+     * @return le domaine actif, ou null
+     */
+    public DomaineSkiable getDomaineActif() { return domaineActif; }
+    /**
+     * Renvoie les domaines chargés, par nom.
+     * @return les domaines chargés, par nom
+     */
+    public Map<String, DomaineSkiable> getDomaines() { return domaines; }
+    /**
+     * Renvoie la position de la borne de l'usager.
+     * @return la position de la borne de l'usager
+     */
+    public Sommet getPositionBorne() { return positionBorne; }
+    /**
+     * Renvoie vrai si la session gestionnaire est ouverte.
+     * @return vrai si la session gestionnaire est ouverte
+     */
+    public boolean isModeGestionnaire() { return modeGestionnaire; }
+    /**
+     * Renvoie les critères courants de l'usager.
+     * @return les critères courants de l'usager
+     */
+    public Criteres getCriteres() { return criteres; }
+    /**
+     * Modifie : nouveaux critères de l'usager.
+     * @param c nouveaux critères de l'usager
+     */
+    public void setCriteres(Criteres c) { this.criteres = c; }
+    /**
+     * Modifie : nouvelle vue.
+     * @param v nouvelle vue
+     */
+    public void setVue(Vue v) { this.vue = v; }
 }
