@@ -1,0 +1,5 @@
+# TF-02 : UC2 : parcours de 90 min avec retour en S1
+ARGS donnees/domaine_fictif.txt
+ATTENDU   13  P11
+ATTENDU Total : 84,0 min
+ATTENDU fin en S1 (retour demandé)

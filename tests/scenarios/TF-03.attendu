@@ -1,0 +1,8 @@
+# TF-03 : UC3 : simulation de R3 puis validation, puis S1 -> S7
+ARGS donnees/domaine_fictif.txt
+ATTENDU Sommets inatteignables depuis les bas de station : S7 Haut du Glacier
+ATTENDU Culs-de-sac (pas de retour au bas de station)    : aucun
+ATTENDU NON - zones
+ATTENDU Fermeture validée : R3
+ATTENDU 4/5 remontées
+ATTENDU ERR5

@@ -1,0 +1,5 @@
+# TL-02 : Aucun chemin B2 -> B1 (ERR5, D2)
+ARGS donnees/domaine_limites.txt
+ATTENDU ERR5
+ATTENDU même sans critère
+ATTENDU Points accessibles depuis le départ : B2, H2

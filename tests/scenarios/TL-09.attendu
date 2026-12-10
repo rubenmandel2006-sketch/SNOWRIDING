@@ -1,0 +1,5 @@
+# TL-09 : Zone qui contient un bas de station (S1, secteur Village)
+ARGS donnees/domaine_fictif.txt
+ATTENDU contient un bas de station (S1)
+ATTENDU « Village » contient un bas de station (S1)
+ATTENDU !Flux maximal

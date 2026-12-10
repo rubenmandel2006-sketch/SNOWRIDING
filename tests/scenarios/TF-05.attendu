@@ -1,0 +1,9 @@
+# TF-05 : UC5 : charger D2, changer de domaine, exporter, recharger l'export, charger E2g
+ARGS donnees/domaine_fictif.txt
+ATTENDU Domaine « Domaine des cas limites » chargé
+ATTENDU Domaine actif : Domaine fictif SnowRide
+ATTENDU Domaine actif : Domaine des cas limites
+ATTENDU État exporté dans tests/resultats/export_TF-05.txt
+ATTENDU Domaine « Domaine des cas limites » chargé
+ATTENDU Ligne 36 : débit manquant
+ATTENDU reste actif

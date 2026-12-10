@@ -1,0 +1,5 @@
+# TL-01 : Départ = arrivée (ERR4)
+ARGS donnees/domaine_fictif.txt
+ATTENDU ERR4
+ATTENDU Lancer une recherche de parcours depuis S1
+ATTENDU !=== Itinéraire

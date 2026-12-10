@@ -1,0 +1,7 @@
+# TF-06 : UC6 : S1 -> S7, usager rouge, TELESKI exclu
+ARGS donnees/domaine_fictif.txt
+ATTENDU ERR6
+ATTENDU TELESKI exclu
+ATTENDU   2   P2 
+ATTENDU   5   R3 
+ATTENDU Total : 39,1 min

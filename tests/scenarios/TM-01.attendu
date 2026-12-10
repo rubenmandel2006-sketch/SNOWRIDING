@@ -1,0 +1,8 @@
+# TM-01 : Fermer P7 change l'itinéraire S1 -> S8 (critères par défaut)
+ARGS donnees/domaine_fictif.txt
+ATTENDU   2   P2 
+ATTENDU Total : 22,0 min
+ATTENDU P7 (Les Sapins) est maintenant FERMÉE
+ATTENDU   3   R2 
+ATTENDU   5   P8 
+ATTENDU Total : 34,0 min

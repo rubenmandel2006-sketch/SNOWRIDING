@@ -1,0 +1,8 @@
+# TF-04 : UC4 : consultation du secteur Altitude
+ARGS donnees/domaine_fictif.txt
+ATTENDU Pistes (8)
+ATTENDU Remontées (2)
+ATTENDU R2 
+ATTENDU 2000 skieurs/h
+ATTENDU R3 
+ATTENDU 900 skieurs/h

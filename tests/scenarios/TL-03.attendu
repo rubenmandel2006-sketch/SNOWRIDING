@@ -1,0 +1,5 @@
+# TL-03 : Combinaison de critères trop restrictive (ERR6)
+ARGS donnees/domaine_fictif.txt
+ATTENDU ERR6
+ATTENDU combinaison des critères
+ATTENDU !Chemin de secours

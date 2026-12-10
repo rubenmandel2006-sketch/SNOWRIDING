@@ -1,0 +1,4 @@
+# TL-06 : Objectif trop petit depuis B1, 10 min (ERR9, D2)
+ARGS donnees/domaine_limites.txt
+ATTENDU ERR9
+ATTENDU la plus petite boucle possible demande 12,0 min
