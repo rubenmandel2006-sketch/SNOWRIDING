@@ -1,0 +1,4 @@
+# TL-05 : Parcours avec retour depuis C1 (ERR8, D2)
+ARGS donnees/domaine_limites.txt
+ATTENDU ERR8
+ATTENDU Aucun bas de station n'est atteignable

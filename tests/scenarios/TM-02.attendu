@@ -1,0 +1,6 @@
+# TM-02 : Fermer R1 : aucun chemin, borne isolée, flux vers S3 nul
+ARGS donnees/domaine_fictif.txt
+ATTENDU ALERTE BORNE ISOLÉE (ERR7)
+ATTENDU Poste de secours du village
+ATTENDU ERR5
+ATTENDU Flux maximal depuis les bas de station : 0 skieurs/h

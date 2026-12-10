@@ -1,0 +1,6 @@
+# TL-07 : Saisies invalides au menu et mauvais mot de passe (ERR11)
+ARGS donnees/domaine_fictif.txt
+ATTENDU Choix invalide « abc »
+ATTENDU Choix 42 hors menu
+ATTENDU Mot de passe incorrect
+ATTENDU Au revoir

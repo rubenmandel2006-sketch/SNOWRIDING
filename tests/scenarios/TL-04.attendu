@@ -1,0 +1,7 @@
+# TL-04 : Borne isolée après fermeture de R1 (ERR7)
+ARGS donnees/domaine_fictif.txt
+ATTENDU ALERTE BORNE ISOLÉE (ERR7)
+ATTENDU Poste de secours du village (ici, S1)
+ATTENDU [PROFIL : POSTE GESTIONNAIRE
+ATTENDU ALERTE BORNE ISOLÉE (ERR7)
+ATTENDU [PROFIL : BORNE USAGER

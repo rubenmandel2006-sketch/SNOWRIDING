@@ -1,0 +1,7 @@
+# TM-06 : Simulation de R3 non validée
+ARGS donnees/domaine_fictif.txt
+ATTENDU Simulation annulée
+ATTENDU 5/5 remontées
+ATTENDU   5   R3 
+ATTENDU Total : 40,0 min
+ATTENDU Flux maximal depuis les bas de station : 900 skieurs/h

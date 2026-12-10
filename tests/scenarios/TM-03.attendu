@@ -1,0 +1,7 @@
+# TM-03 : Temps d'attente de R1 : 5 -> 15
+ARGS donnees/domaine_fictif.txt
+ATTENDU   3   P7 
+ATTENDU Total : 24,0 min
+ATTENDU Temps d'attente de R1 : 15,0 min
+ATTENDU   3   P7 
+ATTENDU Total : 34,0 min

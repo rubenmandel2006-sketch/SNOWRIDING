@@ -1,0 +1,6 @@
+# TL-08 : Analyse de saturation sur un domaine sans remontée (D0)
+ARGS donnees/domaine_sans_remontee.txt
+ATTENDU Flux maximal depuis les bas de station : 0 skieurs/h
+ATTENDU Aucune remontée ouverte
+ATTENDU !Indices de saturation
+ATTENDU Au revoir

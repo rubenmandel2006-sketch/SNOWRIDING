@@ -1,0 +1,9 @@
+# TM-04 : Fermer puis rouvrir R3 : flux vers S7
+ARGS donnees/domaine_fictif.txt
+ATTENDU Flux maximal depuis les bas de station : 900 skieurs/h
+ATTENDU Coupe minimale : R3
+ATTENDU R3 (Téléski Glacier) est maintenant FERMÉE
+ATTENDU Flux maximal depuis les bas de station : 0 skieurs/h
+ATTENDU Flux nul : la zone est inatteignable
+ATTENDU R3 (Téléski Glacier) est maintenant OUVERTE
+ATTENDU Flux maximal depuis les bas de station : 900 skieurs/h

@@ -1,0 +1,6 @@
+# TF-01 : UC1 : itinéraire S1 -> S8 pour un skieur bleu
+ARGS donnees/domaine_fictif.txt
+ATTENDU   1   R1 
+ATTENDU   2   P1 
+ATTENDU   3   P7 
+ATTENDU Total : 24,0 min | 5300 m | 1 remontée(s) | 2 descente(s)

@@ -1,0 +1,7 @@
+# TF-08 : EF11 : débit de R5 « abc », « -5 » puis « 2000 »
+ARGS donnees/domaine_fictif.txt
+ATTENDU Saisie invalide « abc »
+ATTENDU Débit inchangé : 1500
+ATTENDU ERR12
+ATTENDU Débit inchangé : 1500
+ATTENDU Débit de R5 : 2000 skieurs/h
