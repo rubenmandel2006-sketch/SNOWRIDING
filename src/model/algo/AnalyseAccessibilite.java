@@ -13,13 +13,26 @@ import model.Liaison;
 import model.RapportAccessibilite;
 import model.Sommet;
 
+/**
+ * Analyse d'accessibilité après fermeture : double parcours en largeur (normal et
+ * inversé), découpage en zones avec Kosaraju et détection des bornes isolées.
+ */
 public class AnalyseAccessibilite {
     private final DomaineSkiable domaine;
 
+    /**
+     * Prépare l'analyse d'un domaine.
+     * @param domaine le domaine actif
+     */
     public AnalyseAccessibilite(DomaineSkiable domaine) {
         this.domaine = domaine;
     }
 
+    /**
+     * Étudie l'accessibilité avec des fermetures simulées ; l'état réel n'est pas modifié.
+     * @param aFermer liaisons à fermer en simulation (vide = état réel)
+     * @return le rapport avec les indicateurs d'accessibilité
+     */
     public RapportAccessibilite analyser(Set<Liaison> aFermer) {
         FiltreArcs filtre = new FiltreArcs(aFermer);
         List<Sommet> bas = domaine.getBasStation(); // H13, H22 : on part de tous les bas de station
@@ -68,6 +81,14 @@ public class AnalyseAccessibilite {
                 fortementConnexe, zones, aFermerAmont);
     }
 
+    /**
+     * Parcours en largeur (BFS) lancé depuis plusieurs sommets de départ.
+     * @param sources sommets de départ
+     * @param inverse vrai pour suivre les arcs entrants (graphe inversé)
+     * @param filtre filtre des arcs
+     * @param c critères (tous, ou débutant)
+     * @return les sommets atteints
+     */
     Set<Sommet> bfs(List<Sommet> sources, boolean inverse, FiltreArcs filtre, Criteres c) {
         Set<Sommet> vus = new LinkedHashSet<>(sources);
         ArrayDeque<Sommet> file = new ArrayDeque<>(sources);
@@ -87,6 +108,11 @@ public class AnalyseAccessibilite {
         return vus;
     }
 
+    /**
+     * Composantes fortement connexes par l'algorithme de Kosaraju (zones du domaine).
+     * @param filtre filtre des arcs
+     * @return la liste des zones
+     */
     List<Set<Sommet>> kosaraju(FiltreArcs filtre) {
         Criteres tous = Criteres.parDefaut();
         Set<Sommet> vus = new HashSet<>();
@@ -107,6 +133,7 @@ public class AnalyseAccessibilite {
         return zones;
     }
 
+    /** Premier parcours en profondeur : empile les sommets dans l'ordre de fin de visite. */
     private void dfs1(Sommet u, Set<Sommet> vus, ArrayDeque<Sommet> ordre, FiltreArcs f, Criteres c) {
         vus.add(u);
         for (Arc a : u.getArcsSortants()) {
@@ -117,6 +144,7 @@ public class AnalyseAccessibilite {
         ordre.push(u); // u est terminé
     }
 
+    /** Second parcours, sur le graphe inversé : chaque appel depuis la pile donne une zone. */
     private void dfs2(Sommet u, Set<Sommet> zone, Set<Sommet> affectes, FiltreArcs f, Criteres c) {
         affectes.add(u);
         zone.add(u);
@@ -127,6 +155,11 @@ public class AnalyseAccessibilite {
         }
     }
 
+    /**
+     * Vérifie si la borne est isolée (aucune liaison sortante ouverte).
+     * @param s le sommet de la borne
+     * @return vrai si la borne est isolée
+     */
     public boolean estIsole(Sommet s) {
         FiltreArcs f = new FiltreArcs();
         for (Arc a : s.getArcsSortants()) {
@@ -137,6 +170,11 @@ public class AnalyseAccessibilite {
         return true;
     }
 
+    /**
+     * Sommets atteignables depuis les bas de station avec un filtre donné (sert aux remontées critiques).
+     * @param filtre filtre des arcs
+     * @return les sommets atteints
+     */
     Set<Sommet> atteignablesDepuisBas(FiltreArcs filtre) {
         return bfs(domaine.getBasStation(), false, filtre, Criteres.parDefaut());
     }

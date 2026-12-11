@@ -13,15 +13,32 @@ import model.Remontee;
 import model.Sommet;
 import model.TypeService;
 
+/**
+ * Recherche d'itinéraire entre deux sommets ou vers le service le plus proche,
+ * avec prise en compte des critères du skieur et détection des contraintes bloquantes.
+ */
 public class RechercheItineraire {
     private final DomaineSkiable domaine;
     private final FiltreArcs filtre;
 
+    /**
+     * Prépare les recherches sur un domaine.
+     * @param domaine le domaine actif
+     * @param filtre le filtre des arcs
+     */
     public RechercheItineraire(DomaineSkiable domaine, FiltreArcs filtre) {
         this.domaine = domaine;
         this.filtre = filtre;
     }
 
+    /**
+     * Calcule l'itinéraire de a vers b.
+     * @param a départ
+     * @param b arrivée
+     * @param c critères de l'usager
+     * @return l'itinéraire de poids minimal
+     * @throws AucunCheminException si aucun chemin n'existe (coupure du réseau ou critères trop stricts)
+     */
     public Itineraire calculerItineraire(Sommet a, Sommet b, Criteres c) throws AucunCheminException {
         if (a == b) {
             throw new IllegalArgumentException("Le départ et l'arrivée sont identiques (ERR4).");
@@ -59,6 +76,13 @@ public class RechercheItineraire {
                 bloquants, null, secours);
     }
 
+    /**
+     * Relance Dijkstra en retirant une contrainte à la fois.
+     * @param a départ
+     * @param b arrivée
+     * @param c critères qui ne donnent pas de chemin
+     * @return les contraintes qui, retirées seules, donnent un chemin
+     */
     private List<String> chercherCriteresBloquants(Sommet a, Sommet b, Criteres c) {
         List<String> bloquants = new ArrayList<>();
         for (String k : c.contraintes()) {
@@ -71,6 +95,14 @@ public class RechercheItineraire {
         return bloquants;
     }
 
+    /**
+     * Service ouvert le plus proche de a.
+     * @param a départ
+     * @param t type de service
+     * @param c critères de l'usager
+     * @return l'itinéraire vers le service (vide si le service est au départ)
+     * @throws AucunCheminException si aucun service ouvert n'est atteignable
+     */
     public Itineraire serviceLePlusProche(Sommet a, TypeService t, Criteres c) throws AucunCheminException {
         Dijkstra d = new Dijkstra(filtre, c);
         Sommet s = d.calculerVersService(a, t);
@@ -89,6 +121,7 @@ public class RechercheItineraire {
         return it;
     }
 
+    /** Signale les arcs du chemin de secours qui ne respectent pas les critères de départ. */
     private void ajouterAvertissements(Itineraire secours, Criteres c) {
         for (Arc arc : secours.getArcs()) {
             if (!filtre.estUtilisable(arc, c)) {
@@ -104,6 +137,10 @@ public class RechercheItineraire {
         }
     }
 
+    /**
+     * Renvoie le domaine utilisé.
+     * @return le domaine utilisé
+     */
     public DomaineSkiable getDomaine() {
         return domaine;
     }
