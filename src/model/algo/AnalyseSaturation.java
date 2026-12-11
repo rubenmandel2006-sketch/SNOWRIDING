@@ -16,6 +16,11 @@ import model.Liaison;
 import model.Remontee;
 import model.Sommet;
 
+/**
+ * Calcul de saturation du domaine (flux maximal et goulots d'étranglement) :
+ * flot maximal et coupe minimale par Edmonds-Karp, indice de saturation, remontées critiques.
+ * Utilise l'algorithme d'Edmonds-Karp pour trouver le débit maximum vers une zone.
+ */
 public class AnalyseSaturation {
     private final DomaineSkiable domaine;
     private FiltreArcs filtre;
@@ -27,6 +32,7 @@ public class AnalyseSaturation {
     private int totalPassages;
     private int debitTotal;
 
+    /** Un pas d'une chaîne augmentante : un arc pris dans le sens avant ou arrière. */
     private static class Pas {
         private final Arc arc;
         private final boolean avant;
@@ -37,6 +43,12 @@ public class AnalyseSaturation {
         }
     }
 
+    /**
+     * Prépare l'analyse. La capacité « infinie » des pistes vaut la somme des débits
+     * de tous les arcs de remontée (redescentes comprises) + 1 : une piste ne limite jamais le flot.
+     * @param domaine le domaine actif
+     * @param filtre filtre des arcs (état réel + fermetures simulées)
+     */
     public AnalyseSaturation(DomaineSkiable domaine, FiltreArcs filtre) {
         this.domaine = domaine;
         this.filtre = filtre;
@@ -49,6 +61,7 @@ public class AnalyseSaturation {
         this.infini = somme + 1;
     }
 
+    /** Capacité utilisée pour le flot : le débit, ou la grande valeur pour une piste. */
     private int cap(Arc a) {
         return a.estPiste() ? infini : a.capacite();
     }
@@ -58,6 +71,14 @@ public class AnalyseSaturation {
         return f == null ? 0 : f; // un arc absent de la table a un flux de 0
     }
 
+    /**
+     * Flot maximal des sources vers les cibles (Edmonds-Karp). Le flux est créé à chaque calcul :
+     * le modèle n'est pas modifié.
+     * @param sources bas de station (super-source implicite)
+     * @param cibles sommets de la zone étudiée (super-puits implicite)
+     * @param f filtre des arcs
+     * @return le nombre maximal de skieurs par heure qui peuvent atteindre la zone
+     */
     public int fluxMax(List<Sommet> sources, Set<Sommet> cibles, FiltreArcs f) {
         for (Sommet s : sources) {
             if (cibles.contains(s)) {
@@ -92,6 +113,10 @@ public class AnalyseSaturation {
         return total;
     }
 
+    /**
+     * BFS dans le graphe résiduel, parti de toutes les sources à la fois.
+     * @return la chaîne vers le premier sommet de la zone atteint, ou null (atteints est alors rempli)
+     */
     private List<Pas> chaineAugmentante(List<Sommet> sources, Set<Sommet> cibles) {
         Set<Sommet> vus = new LinkedHashSet<>(sources);
         ArrayDeque<Sommet> file = new ArrayDeque<>(sources);
@@ -128,6 +153,10 @@ public class AnalyseSaturation {
         return null;
     }
 
+    /**
+     * Coupe minimale du dernier calcul : arcs utilisables qui sortent des sommets atteints au dernier BFS.
+     * @return les remontées de la coupe (une redescente compte pour sa remontée)
+     */
     public List<Remontee> coupeMinimale() {
         List<Remontee> res = new ArrayList<>();
         for (Arc a : domaine.getArcs()) {
@@ -142,6 +171,13 @@ public class AnalyseSaturation {
         return res;
     }
 
+    /**
+     * Indice de saturation de chaque remontée ouverte : IS(R) = (nR / N) / (dR / D).
+     * Les plus courts chemins viennent de Dijkstra avec les critères par défaut ; chaque remontée
+     * est comptée une fois par chemin et les redescentes ne sont pas comptées.
+     * @param f filtre des arcs
+     * @return les IS dans l'ordre du fichier (table vide si N = 0)
+     */
     public Map<Remontee, Double> indicesSaturation(FiltreArcs f) {
         this.filtre = f;
         Criteres c = Criteres.parDefaut();
@@ -185,6 +221,10 @@ public class AnalyseSaturation {
         return indices;
     }
 
+    /**
+     * Remontées critiques : leur fermeture seule rend des sommets inatteignables (via un parcours en largeur).
+     * @return les remontées critiques dans l'ordre du fichier
+     */
     public Set<Remontee> remonteesCritiques() {
         AnalyseAccessibilite acc = new AnalyseAccessibilite(domaine);
         int avant = acc.atteignablesDepuisBas(filtre).size();
@@ -199,6 +239,7 @@ public class AnalyseSaturation {
         return res;
     }
 
+    /** Remontées ouvertes et non fermées en simulation, dans l'ordre du fichier. */
     private List<Remontee> remonteesOuvertes() {
         List<Remontee> res = new ArrayList<>();
         for (Remontee r : domaine.getRemontees()) {
@@ -209,10 +250,34 @@ public class AnalyseSaturation {
         return res;
     }
 
+    /**
+     * Renvoie la capacité utilisée pour les pistes (9201 pour D1).
+     * @return la capacité utilisée pour les pistes (9201 pour D1)
+     */
     public int getInfini() { return infini; }
+    /**
+     * Renvoie les chaînes augmentantes du dernier calcul de flux.
+     * @return les chaînes augmentantes du dernier calcul de flux
+     */
     public List<String> getChainesTrouvees() { return chainesTrouvees; }
+    /**
+     * Renvoie les nR du dernier calcul d'IS.
+     * @return les nR du dernier calcul d'IS
+     */
     public Map<Remontee, Integer> getPassages() { return passages; }
+    /**
+     * Renvoie N, la somme des nR.
+     * @return N, la somme des nR
+     */
     public int getTotalPassages() { return totalPassages; }
+    /**
+     * Renvoie D, la somme des débits des remontées ouvertes.
+     * @return D, la somme des débits des remontées ouvertes
+     */
     public int getDebitTotal() { return debitTotal; }
+    /**
+     * Renvoie le filtre courant.
+     * @return le filtre courant
+     */
     public FiltreArcs getFiltre() { return filtre; }
 }

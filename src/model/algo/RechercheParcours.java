@@ -20,11 +20,21 @@ import model.Piste;
 import model.Sommet;
 import model.TypeObjectif;
 
+/**
+ * Construction d'un parcours de glisse (algorithme glouton combiné à Dijkstra).
+ * À chaque étape, on va vers la piste pas encore faite dont le départ est le plus proche.
+ * Méthode approchée : rapide, mais sans garantie d'obtenir le meilleur parcours.
+ */
 public class RechercheParcours {
     private final DomaineSkiable domaine;
     private final FiltreArcs filtre;
     private final Map<Liaison, Arc> arcDeLiaison = new HashMap<>();
 
+    /**
+     * Prépare les recherches de parcours.
+     * @param domaine le domaine actif
+     * @param filtre le filtre des arcs
+     */
     public RechercheParcours(DomaineSkiable domaine, FiltreArcs filtre) {
         this.domaine = domaine;
         this.filtre = filtre;
@@ -35,6 +45,16 @@ public class RechercheParcours {
         }
     }
 
+    /**
+     * Calcule un parcours depuis a.
+     * @param a sommet de départ
+     * @param t type d'objectif (durée, distance, nombre de descentes)
+     * @param v valeur de l'objectif à ne pas dépasser
+     * @param retour vrai si le parcours doit finir en a
+     * @param c critères de l'usager
+     * @return le parcours obtenu
+     * @throws AucunCheminException si le retour est impossible ou si l'objectif est trop petit
+     */
     public Parcours calculerParcours(Sommet a, TypeObjectif t, double v, boolean retour, Criteres c)
             throws AucunCheminException {
         // Règle 4 : distances au poids de l'objectif ; pour un nombre de descentes, au plus court en durée
@@ -96,6 +116,7 @@ public class RechercheParcours {
         return parcours;
     }
 
+    /** Pistes utilisables dont le départ est atteignable (et pas encore faites si faites != null). */
     private List<Piste> candidats(Dijkstra d, Criteres c, Set<Piste> faites) {
         List<Piste> res = new ArrayList<>();
         for (Piste p : domaine.getPistes()) {
@@ -114,6 +135,7 @@ public class RechercheParcours {
         return res;
     }
 
+    /** Plus court chemin de x à y, ou null s'il n'existe pas (liste vide si x = y). */
     private List<Arc> cheminVers(Sommet x, Sommet y, Criteres c) {
         if (x == y) {
             return new ArrayList<>();
@@ -126,6 +148,7 @@ public class RechercheParcours {
         return d.chemin(y);
     }
 
+    /** Valeur d'une suite d'arcs pour le type d'objectif (durée réelle, mètres ou nombre de pistes). */
     private double valeur(List<Arc> arcs, TypeObjectif t, Criteres c) {
         double total = 0;
         for (Arc arc : arcs) {
@@ -140,6 +163,10 @@ public class RechercheParcours {
         return total;
     }
 
+    /**
+     * Si aucun parcours n'est trouvé, distingue un objectif trop court d'un retour impossible.
+     * Si l'objectif est trop petit, on indique la valeur minimale nécessaire.
+     */
     private void leverErreurParcoursVide(Sommet a, TypeObjectif t, double v, boolean retour, Criteres c, Criteres cd)
             throws AucunCheminException {
         Dijkstra d = new Dijkstra(filtre, cd);
@@ -183,6 +210,7 @@ public class RechercheParcours {
                 null, null, null);
     }
 
+    /** Chemin de repli vers le bas de station le plus proche, autre que a, ou null. */
     private Itineraire versBasStation(Sommet a, Criteres c) {
         Dijkstra d = new Dijkstra(filtre, c);
         d.calculer(a, null);
