@@ -1,0 +1,162 @@
+Domaine « Domaine fictif SnowRide » chargé : 9 sommets, 16 liaisons (17 arcs), 6 services.
+
+==============================================================================
+  SNOWRIDE - SYSTÈME DE GESTION & NAVIGATION SKI
+  Domaine actif : Domaine fictif SnowRide (9 sommets | 11 pistes | 5 remontées)
+  État temps réel : 11/11 pistes ouvertes | 5/5 remontées | débit ouvert 7400 skieurs/h
+  [MENU PRINCIPAL]
+==============================================================================
+  1. Charger un domaine skiable (fichier)
+  2. Changer de domaine actif
+  3. Session USAGER (borne interactive)
+  4. Session GESTIONNAIRE (mot de passe)
+  0. Quitter l'application
+==============================================================================
+Votre choix : 4
+Mot de passe gestionnaire : snowride
+Connexion gestionnaire réussie.
+
+==============================================================================
+  SNOWRIDE - SYSTÈME DE GESTION & NAVIGATION SKI
+  Domaine actif : Domaine fictif SnowRide (9 sommets | 11 pistes | 5 remontées)
+  État temps réel : 11/11 pistes ouvertes | 5/5 remontées | débit ouvert 7400 skieurs/h
+  [PROFIL : POSTE GESTIONNAIRE - Position : S1 Bas de station (1200 m)]
+==============================================================================
+  1. Consulter l'état des pistes, remontées et services
+  2. Rechercher un itinéraire (A -> B)
+  3. Rechercher le service ouvert le plus proche
+  4. Rechercher un parcours de glisse
+  5. Paramétrer mes critères [Usager BLEUE | Niveau max NOIRE | Critère DUREE]
+  6. Changer de borne usager
+  ------------------------------------------------------------
+  7. Ouvrir / fermer une piste ou une remontée
+  8. Ouvrir / fermer un service
+  9. Modifier un temps d'attente
+  10. Modifier le débit d'une remontée
+  11. Simuler une fermeture (étude d'accessibilité)
+  12. Analyser la saturation d'un sommet ou d'un secteur
+  13. Exporter l'état du domaine
+  14. Réinitialiser le domaine (recharger le fichier)
+  0. Déconnexion
+==============================================================================
+Votre choix : 7
+Identifiant de la piste ou de la remontée : R1
+Nouvel état [O = ouvrir, F = fermer] : F
+R1 (Télécabine Grand Pic) est maintenant FERMÉE.
+
+=== Rapport d'accessibilité (P5) - état actuel ===
+  1) Sommets inatteignables depuis les bas de station : S2 Croisement Forêt, S3 Grand Pic, S4 Col des Marmottes, S5 Haut des Marmottes, S6 Bas du Glacier, S7 Haut du Glacier, S8 Lac Blanc, S9 Haut du Lac
+  2) Culs-de-sac (pas de retour au bas de station)    : aucun
+  3) Graphe fortement connexe                         : NON - zones : {S3} {S2, S8, S7, S6, S5, S4, S9} {S1}
+  4) Sommets bloquants pour un débutant               : aucun
+  Nouvelles anomalies par rapport à avant : S2 Croisement Forêt, S3 Grand Pic, S4 Col des Marmottes, S5 Haut des Marmottes, S6 Bas du Glacier, S7 Haut du Glacier, S8 Lac Blanc, S9 Haut du Lac
+[!] ALERTE BORNE ISOLÉE (ERR7) : aucun arc sortant ouvert depuis S1 Bas de station (1200 m). Poste de secours : Poste de secours du village (ici, S1).
+
+==============================================================================
+  SNOWRIDE - SYSTÈME DE GESTION & NAVIGATION SKI
+  Domaine actif : Domaine fictif SnowRide (9 sommets | 11 pistes | 5 remontées)
+  État temps réel : 11/11 pistes ouvertes | 4/5 remontées | débit ouvert 5600 skieurs/h
+  [PROFIL : POSTE GESTIONNAIRE - Position : S1 Bas de station (1200 m)]
+==============================================================================
+  1. Consulter l'état des pistes, remontées et services
+  2. Rechercher un itinéraire (A -> B)
+  3. Rechercher le service ouvert le plus proche
+  4. Rechercher un parcours de glisse
+  5. Paramétrer mes critères [Usager BLEUE | Niveau max NOIRE | Critère DUREE]
+  6. Changer de borne usager
+  ------------------------------------------------------------
+  7. Ouvrir / fermer une piste ou une remontée
+  8. Ouvrir / fermer un service
+  9. Modifier un temps d'attente
+  10. Modifier le débit d'une remontée
+  11. Simuler une fermeture (étude d'accessibilité)
+  12. Analyser la saturation d'un sommet ou d'un secteur
+  13. Exporter l'état du domaine
+  14. Réinitialiser le domaine (recharger le fichier)
+  0. Déconnexion
+==============================================================================
+Votre choix : 2
+Départ (identifiant, vide = borne S1) : S1
+Arrivée (identifiant) : S8
+[!] ERR5 : Aucun chemin ouvert de S1 à S8, même sans critère (coupure du domaine). Points accessibles depuis le départ : S1.
+
+==============================================================================
+  SNOWRIDE - SYSTÈME DE GESTION & NAVIGATION SKI
+  Domaine actif : Domaine fictif SnowRide (9 sommets | 11 pistes | 5 remontées)
+  État temps réel : 11/11 pistes ouvertes | 4/5 remontées | débit ouvert 5600 skieurs/h
+  [PROFIL : POSTE GESTIONNAIRE - Position : S1 Bas de station (1200 m)]
+==============================================================================
+  1. Consulter l'état des pistes, remontées et services
+  2. Rechercher un itinéraire (A -> B)
+  3. Rechercher le service ouvert le plus proche
+  4. Rechercher un parcours de glisse
+  5. Paramétrer mes critères [Usager BLEUE | Niveau max NOIRE | Critère DUREE]
+  6. Changer de borne usager
+  ------------------------------------------------------------
+  7. Ouvrir / fermer une piste ou une remontée
+  8. Ouvrir / fermer un service
+  9. Modifier un temps d'attente
+  10. Modifier le débit d'une remontée
+  11. Simuler une fermeture (étude d'accessibilité)
+  12. Analyser la saturation d'un sommet ou d'un secteur
+  13. Exporter l'état du domaine
+  14. Réinitialiser le domaine (recharger le fichier)
+  0. Déconnexion
+==============================================================================
+Votre choix : 12
+Zone à étudier (identifiant de sommet ou nom de secteur) : S3
+Fermetures à simuler pour comparer avant / après (vide = aucune) : 
+
+=== Rapport de saturation (UC7) - zone S3 Grand Pic (2100 m) ===
+Flux maximal depuis les bas de station : 0 skieurs/h
+Coupe minimale : aucune
+Indices de saturation IS = (nR / N) / (dR / D), N = 50 passages, D = 5600 skieurs/h :
+  Remont.   nR       nR/N   Débit      dR/D     IS  Niveau
+  R2        17     34,0 %    2000     35,7 %   0,95  normal
+  R3         7     14,0 %     900     16,1 %   0,87  normal
+  R4         7     14,0 %    1200     21,4 %   0,65  normal
+  R5        19     38,0 %    1500     26,8 %   1,42  goulot potentiel
+Remontées critiques : aucune
+Goulots d'étranglement (au moins un indicateur, H26) :
+  - R5 Télésiège Forêt : IS = 1,42 >= 1,2
+  ! Flux nul : la zone est inatteignable depuis les bas de station.
+
+==============================================================================
+  SNOWRIDE - SYSTÈME DE GESTION & NAVIGATION SKI
+  Domaine actif : Domaine fictif SnowRide (9 sommets | 11 pistes | 5 remontées)
+  État temps réel : 11/11 pistes ouvertes | 4/5 remontées | débit ouvert 5600 skieurs/h
+  [PROFIL : POSTE GESTIONNAIRE - Position : S1 Bas de station (1200 m)]
+==============================================================================
+  1. Consulter l'état des pistes, remontées et services
+  2. Rechercher un itinéraire (A -> B)
+  3. Rechercher le service ouvert le plus proche
+  4. Rechercher un parcours de glisse
+  5. Paramétrer mes critères [Usager BLEUE | Niveau max NOIRE | Critère DUREE]
+  6. Changer de borne usager
+  ------------------------------------------------------------
+  7. Ouvrir / fermer une piste ou une remontée
+  8. Ouvrir / fermer un service
+  9. Modifier un temps d'attente
+  10. Modifier le débit d'une remontée
+  11. Simuler une fermeture (étude d'accessibilité)
+  12. Analyser la saturation d'un sommet ou d'un secteur
+  13. Exporter l'état du domaine
+  14. Réinitialiser le domaine (recharger le fichier)
+  0. Déconnexion
+==============================================================================
+Votre choix : 0
+
+==============================================================================
+  SNOWRIDE - SYSTÈME DE GESTION & NAVIGATION SKI
+  Domaine actif : Domaine fictif SnowRide (9 sommets | 11 pistes | 5 remontées)
+  État temps réel : 11/11 pistes ouvertes | 4/5 remontées | débit ouvert 5600 skieurs/h
+  [MENU PRINCIPAL]
+==============================================================================
+  1. Charger un domaine skiable (fichier)
+  2. Changer de domaine actif
+  3. Session USAGER (borne interactive)
+  4. Session GESTIONNAIRE (mot de passe)
+  0. Quitter l'application
+==============================================================================
+Votre choix : 0
+Au revoir.

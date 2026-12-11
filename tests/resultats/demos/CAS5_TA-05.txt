@@ -1,0 +1,111 @@
+Domaine « Domaine fictif SnowRide » chargé : 9 sommets, 16 liaisons (17 arcs), 6 services.
+
+==============================================================================
+  SNOWRIDE - SYSTÈME DE GESTION & NAVIGATION SKI
+  Domaine actif : Domaine fictif SnowRide (9 sommets | 11 pistes | 5 remontées)
+  État temps réel : 11/11 pistes ouvertes | 5/5 remontées | débit ouvert 7400 skieurs/h
+  [MENU PRINCIPAL]
+==============================================================================
+  1. Charger un domaine skiable (fichier)
+  2. Changer de domaine actif
+  3. Session USAGER (borne interactive)
+  4. Session GESTIONNAIRE (mot de passe)
+  0. Quitter l'application
+==============================================================================
+Votre choix : 3
+
+==============================================================================
+  SNOWRIDE - SYSTÈME DE GESTION & NAVIGATION SKI
+  Domaine actif : Domaine fictif SnowRide (9 sommets | 11 pistes | 5 remontées)
+  État temps réel : 11/11 pistes ouvertes | 5/5 remontées | débit ouvert 7400 skieurs/h
+  [PROFIL : BORNE USAGER - Position : S1 Bas de station (1200 m)]
+==============================================================================
+  1. Consulter l'état des pistes, remontées et services
+  2. Rechercher un itinéraire (A -> B)
+  3. Rechercher le service ouvert le plus proche
+  4. Rechercher un parcours de glisse
+  5. Paramétrer mes critères [Usager BLEUE | Niveau max NOIRE | Critère DUREE]
+  6. Changer de borne usager
+  0. Retour au menu principal
+==============================================================================
+Votre choix : 5
+--- Paramétrer mes critères (UC6) ---
+Votre niveau [1 VERTE, 2 BLEUE, 3 ROUGE, 4 NOIRE] : 2
+Niveau maximum autorisé [1 VERTE, 2 BLEUE, 3 ROUGE, 4 NOIRE] : 2
+Niveau préféré [0 aucun, 1 VERTE, 2 BLEUE, 3 ROUGE, 4 NOIRE] : 0
+Types de remontée à EXCLURE (ex. TELESKI,TAPIS ; vide = aucun) : 
+Types de piste à EXCLURE (ex. BOSSES ; vide = aucun) : 
+Types de piste à ÉVITER, malus x1,5 (vide = aucun) : 
+Types de remontée à ÉVITER, malus x1,5 (vide = aucun) : 
+Critère à optimiser [1 DUREE, 2 DISTANCE, 3 NB_REMONTEES] : 1
+Critères enregistrés : Usager BLEUE | Niveau max BLEUE | Critère DUREE
+
+==============================================================================
+  SNOWRIDE - SYSTÈME DE GESTION & NAVIGATION SKI
+  Domaine actif : Domaine fictif SnowRide (9 sommets | 11 pistes | 5 remontées)
+  État temps réel : 11/11 pistes ouvertes | 5/5 remontées | débit ouvert 7400 skieurs/h
+  [PROFIL : BORNE USAGER - Position : S1 Bas de station (1200 m)]
+==============================================================================
+  1. Consulter l'état des pistes, remontées et services
+  2. Rechercher un itinéraire (A -> B)
+  3. Rechercher le service ouvert le plus proche
+  4. Rechercher un parcours de glisse
+  5. Paramétrer mes critères [Usager BLEUE | Niveau max BLEUE | Critère DUREE]
+  6. Changer de borne usager
+  0. Retour au menu principal
+==============================================================================
+Votre choix : 4
+Départ (identifiant, vide = borne S1) : S1
+Objectif [1 DUREE (min), 2 DISTANCE (m), 3 NB_DESCENTES] : 1
+Valeur de l'objectif : 90
+Retour au point de départ ? (O/N) : O
+
+=== Parcours de glisse depuis S1 (Bas de station) ===
+Critères : Usager BLEUE | Niveau max BLEUE | Critère DUREE
+  N°  Arc   Nom                      Type                     Durée   Cumul
+  1   R1    Télécabine Grand Pic     TELECABINE                13,0    13,0
+  2   P1    Les Crêtes               piste BLEUE DAMEE          6,0    19,0
+  3   P7    Les Sapins               piste BLEUE DAMEE          5,0    24,0
+  4   P9    Retour Lac               piste BLEUE DAMEE          2,0    26,0
+  5   P11   Forêt                    piste VERTE DAMEE          5,0    31,0
+  6   R1    Télécabine Grand Pic     TELECABINE                13,0    44,0
+  7   P1    Les Crêtes               piste BLEUE DAMEE          6,0    50,0
+  8   R2    Télésiège Marmottes      TELESIEGE                  9,0    59,0
+  9   P4    Les Marmottes            piste VERTE DAMEE          4,0    63,0
+  10  P7    Les Sapins               piste BLEUE DAMEE          5,0    68,0
+  11  R4    Télésiège du Lac         TELESIEGE                  7,0    75,0
+  12  P10   Clairière                piste VERTE DAMEE          4,0    79,0
+  13  P11   Forêt                    piste VERTE DAMEE          5,0    84,0
+  Total : 84,0 min | 17900 m | 4 remontée(s) | 9 descente(s)
+Objectif : 90 min (DUREE) | obtenu 84,0 min | écart 6,0 | fin en S1 (retour demandé)
+
+==============================================================================
+  SNOWRIDE - SYSTÈME DE GESTION & NAVIGATION SKI
+  Domaine actif : Domaine fictif SnowRide (9 sommets | 11 pistes | 5 remontées)
+  État temps réel : 11/11 pistes ouvertes | 5/5 remontées | débit ouvert 7400 skieurs/h
+  [PROFIL : BORNE USAGER - Position : S1 Bas de station (1200 m)]
+==============================================================================
+  1. Consulter l'état des pistes, remontées et services
+  2. Rechercher un itinéraire (A -> B)
+  3. Rechercher le service ouvert le plus proche
+  4. Rechercher un parcours de glisse
+  5. Paramétrer mes critères [Usager BLEUE | Niveau max BLEUE | Critère DUREE]
+  6. Changer de borne usager
+  0. Retour au menu principal
+==============================================================================
+Votre choix : 0
+
+==============================================================================
+  SNOWRIDE - SYSTÈME DE GESTION & NAVIGATION SKI
+  Domaine actif : Domaine fictif SnowRide (9 sommets | 11 pistes | 5 remontées)
+  État temps réel : 11/11 pistes ouvertes | 5/5 remontées | débit ouvert 7400 skieurs/h
+  [MENU PRINCIPAL]
+==============================================================================
+  1. Charger un domaine skiable (fichier)
+  2. Changer de domaine actif
+  3. Session USAGER (borne interactive)
+  4. Session GESTIONNAIRE (mot de passe)
+  0. Quitter l'application
+==============================================================================
+Votre choix : 0
+Au revoir.

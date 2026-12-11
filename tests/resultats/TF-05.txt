@@ -1,0 +1,180 @@
+Domaine « Domaine fictif SnowRide » chargé : 9 sommets, 16 liaisons (17 arcs), 6 services.
+
+==============================================================================
+  SNOWRIDE - SYSTÈME DE GESTION & NAVIGATION SKI
+  Domaine actif : Domaine fictif SnowRide (9 sommets | 11 pistes | 5 remontées)
+  État temps réel : 11/11 pistes ouvertes | 5/5 remontées | débit ouvert 7400 skieurs/h
+  [MENU PRINCIPAL]
+==============================================================================
+  1. Charger un domaine skiable (fichier)
+  2. Changer de domaine actif
+  3. Session USAGER (borne interactive)
+  4. Session GESTIONNAIRE (mot de passe)
+  0. Quitter l'application
+==============================================================================
+Votre choix : 1
+Chemin du fichier (ex. donnees/domaine_fictif.txt) : donnees/domaine_limites.txt
+Domaine « Domaine des cas limites » chargé : 5 sommets, 6 liaisons (6 arcs), 3 services.
+
+==============================================================================
+  SNOWRIDE - SYSTÈME DE GESTION & NAVIGATION SKI
+  Domaine actif : Domaine des cas limites (5 sommets | 4 pistes | 2 remontées)
+  État temps réel : 4/4 pistes ouvertes | 2/2 remontées | débit ouvert 2700 skieurs/h
+  [MENU PRINCIPAL]
+==============================================================================
+  1. Charger un domaine skiable (fichier)
+  2. Changer de domaine actif
+  3. Session USAGER (borne interactive)
+  4. Session GESTIONNAIRE (mot de passe)
+  0. Quitter l'application
+==============================================================================
+Votre choix : 2
+
+==============================================================================
+  Domaines chargés
+==============================================================================
+  1. Domaine fictif SnowRide
+  2. Domaine des cas limites (actif)
+  0. Annuler
+==============================================================================
+Votre choix : 1
+Domaine actif : Domaine fictif SnowRide
+
+==============================================================================
+  SNOWRIDE - SYSTÈME DE GESTION & NAVIGATION SKI
+  Domaine actif : Domaine fictif SnowRide (9 sommets | 11 pistes | 5 remontées)
+  État temps réel : 11/11 pistes ouvertes | 5/5 remontées | débit ouvert 7400 skieurs/h
+  [MENU PRINCIPAL]
+==============================================================================
+  1. Charger un domaine skiable (fichier)
+  2. Changer de domaine actif
+  3. Session USAGER (borne interactive)
+  4. Session GESTIONNAIRE (mot de passe)
+  0. Quitter l'application
+==============================================================================
+Votre choix : 2
+
+==============================================================================
+  Domaines chargés
+==============================================================================
+  1. Domaine fictif SnowRide (actif)
+  2. Domaine des cas limites
+  0. Annuler
+==============================================================================
+Votre choix : 2
+Domaine actif : Domaine des cas limites
+
+==============================================================================
+  SNOWRIDE - SYSTÈME DE GESTION & NAVIGATION SKI
+  Domaine actif : Domaine des cas limites (5 sommets | 4 pistes | 2 remontées)
+  État temps réel : 4/4 pistes ouvertes | 2/2 remontées | débit ouvert 2700 skieurs/h
+  [MENU PRINCIPAL]
+==============================================================================
+  1. Charger un domaine skiable (fichier)
+  2. Changer de domaine actif
+  3. Session USAGER (borne interactive)
+  4. Session GESTIONNAIRE (mot de passe)
+  0. Quitter l'application
+==============================================================================
+Votre choix : 4
+Mot de passe gestionnaire : snowride
+Connexion gestionnaire réussie.
+
+==============================================================================
+  SNOWRIDE - SYSTÈME DE GESTION & NAVIGATION SKI
+  Domaine actif : Domaine des cas limites (5 sommets | 4 pistes | 2 remontées)
+  État temps réel : 4/4 pistes ouvertes | 2/2 remontées | débit ouvert 2700 skieurs/h
+  [PROFIL : POSTE GESTIONNAIRE - Position : B1 Front de neige Nord (1300 m)]
+==============================================================================
+  1. Consulter l'état des pistes, remontées et services
+  2. Rechercher un itinéraire (A -> B)
+  3. Rechercher le service ouvert le plus proche
+  4. Rechercher un parcours de glisse
+  5. Paramétrer mes critères [Usager BLEUE | Niveau max NOIRE | Critère DUREE]
+  6. Changer de borne usager
+  ------------------------------------------------------------
+  7. Ouvrir / fermer une piste ou une remontée
+  8. Ouvrir / fermer un service
+  9. Modifier un temps d'attente
+  10. Modifier le débit d'une remontée
+  11. Simuler une fermeture (étude d'accessibilité)
+  12. Analyser la saturation d'un sommet ou d'un secteur
+  13. Exporter l'état du domaine
+  14. Réinitialiser le domaine (recharger le fichier)
+  0. Déconnexion
+==============================================================================
+Votre choix : 13
+Fichier d'export (ex. export_etat.txt) : tests/resultats/export_TF-05.txt
+État exporté dans tests/resultats/export_TF-05.txt.
+
+==============================================================================
+  SNOWRIDE - SYSTÈME DE GESTION & NAVIGATION SKI
+  Domaine actif : Domaine des cas limites (5 sommets | 4 pistes | 2 remontées)
+  État temps réel : 4/4 pistes ouvertes | 2/2 remontées | débit ouvert 2700 skieurs/h
+  [PROFIL : POSTE GESTIONNAIRE - Position : B1 Front de neige Nord (1300 m)]
+==============================================================================
+  1. Consulter l'état des pistes, remontées et services
+  2. Rechercher un itinéraire (A -> B)
+  3. Rechercher le service ouvert le plus proche
+  4. Rechercher un parcours de glisse
+  5. Paramétrer mes critères [Usager BLEUE | Niveau max NOIRE | Critère DUREE]
+  6. Changer de borne usager
+  ------------------------------------------------------------
+  7. Ouvrir / fermer une piste ou une remontée
+  8. Ouvrir / fermer un service
+  9. Modifier un temps d'attente
+  10. Modifier le débit d'une remontée
+  11. Simuler une fermeture (étude d'accessibilité)
+  12. Analyser la saturation d'un sommet ou d'un secteur
+  13. Exporter l'état du domaine
+  14. Réinitialiser le domaine (recharger le fichier)
+  0. Déconnexion
+==============================================================================
+Votre choix : 0
+
+==============================================================================
+  SNOWRIDE - SYSTÈME DE GESTION & NAVIGATION SKI
+  Domaine actif : Domaine des cas limites (5 sommets | 4 pistes | 2 remontées)
+  État temps réel : 4/4 pistes ouvertes | 2/2 remontées | débit ouvert 2700 skieurs/h
+  [MENU PRINCIPAL]
+==============================================================================
+  1. Charger un domaine skiable (fichier)
+  2. Changer de domaine actif
+  3. Session USAGER (borne interactive)
+  4. Session GESTIONNAIRE (mot de passe)
+  0. Quitter l'application
+==============================================================================
+Votre choix : 1
+Chemin du fichier (ex. donnees/domaine_fictif.txt) : tests/resultats/export_TF-05.txt
+Domaine « Domaine des cas limites » chargé : 5 sommets, 6 liaisons (6 arcs), 3 services.
+
+==============================================================================
+  SNOWRIDE - SYSTÈME DE GESTION & NAVIGATION SKI
+  Domaine actif : Domaine des cas limites (5 sommets | 4 pistes | 2 remontées)
+  État temps réel : 4/4 pistes ouvertes | 2/2 remontées | débit ouvert 2700 skieurs/h
+  [MENU PRINCIPAL]
+==============================================================================
+  1. Charger un domaine skiable (fichier)
+  2. Changer de domaine actif
+  3. Session USAGER (borne interactive)
+  4. Session GESTIONNAIRE (mot de passe)
+  0. Quitter l'application
+==============================================================================
+Votre choix : 1
+Chemin du fichier (ex. donnees/domaine_fictif.txt) : donnees/E2g_debit_manquant.txt
+[!] Chargement annulé (ERR2) - Ligne 36 : débit manquant (10 champs trouvés, 11 attendus pour une remontée). Le domaine « Domaine des cas limites » reste actif.
+
+==============================================================================
+  SNOWRIDE - SYSTÈME DE GESTION & NAVIGATION SKI
+  Domaine actif : Domaine des cas limites (5 sommets | 4 pistes | 2 remontées)
+  État temps réel : 4/4 pistes ouvertes | 2/2 remontées | débit ouvert 2700 skieurs/h
+  [MENU PRINCIPAL]
+==============================================================================
+  1. Charger un domaine skiable (fichier)
+  2. Changer de domaine actif
+  3. Session USAGER (borne interactive)
+  4. Session GESTIONNAIRE (mot de passe)
+  0. Quitter l'application
+==============================================================================
+Votre choix : 0
+Au revoir.
