@@ -1,0 +1,117 @@
+OBTENU|TU-06|6.00
+OBTENU|TU-05|P1 true ; P2 false ; R3 false
+OBTENU|TU-01|noir 3.20 ; vert 5.20 ; bleu 4.00
+OBTENU|TA-05|84 min, 13 arcs (R1, P1, P7, P9, P11, R1, P1, R2, P4, P7, R4, P10, P11), fin en S1
+OBTENU|TU-02|13.00 min
+OBTENU|TU-10|exception pour 0 et -500, débit gardé 1800 ; puis 2000
+OBTENU|TU-04|R1 ouvert = false ; R1d ouvert = false
+OBTENU|TU-09|infini (Integer.MAX_VALUE) ; 1800 ; 1800
+OBTENU|TU-03|8.00 min
+OBTENU|TI-01|afficherItineraire appelé 1 fois : R1, P1, P7 (24 min)
+OBTENU|TI-05|rapport 1 : flux 900, coupe [R3] ; simulation : avant 900, après 0 ; R3 OUVERT
+OBTENU|TI-04|sans connexion : refus (true) ; faux mot de passe : refus (true) ; bon mot de passe : R3 FERME
+OBTENU|TI-02|afficherErreur("Sommet « S10 » inconnu dans le domaine « Domaine fictif SnowRide » (ERR11).") puis menu réaffiché 2 fois, pas de plantage
+OBTENU|CTRL-ERR|Fichier introuvable : donnees/absent.txt (ERR1). Le domaine « Domaine fictif SnowRide » reste actif. / Chargement annulé (ERR2) - Ligne 29 : le sommet S10 n'est pas déclaré. Le domaine « Domaine fictif SnowRide » reste actif. / Chargement annulé (ERR2) - Ligne 36 : débit manquant (10 champs trouvés, 11 attendus pour une remontée). Le domaine « Domaine fictif SnowRide » reste actif. ; actif = Domaine fictif SnowRide
+OBTENU|TI-03|actif = Domaine des cas limites ; B1 -> B2 : T1, P2, P3 en 16.0 min ; Sommet « S1 » inconnu dans le domaine « Domaine des cas limites » (ERR11).
+OBTENU|TC-10|R1 = 2000, P7 FERME, R1d recréé = true, 16 liaisons, 17 arcs ; écrasement de l'original refusé
+OBTENU|TU-08|VERTE < BLEUE < ROUGE < NOIRE
+OBTENU|TC-06|Ligne 23 : 9 champs trouvés, 10 attendus pour une piste / Ligne 23 : niveau ORANGE inconnu (VERTE, BLEUE, ROUGE, NOIRE) / Ligne 23 : la longueur doit être un nombre positif (-1500) / Ligne 24 : l'identifiant P1 est déjà utilisé / Ligne 29 : le sommet S10 n'est pas déclaré / Fin du fichier : aucun sommet n'est marqué bas de station
+OBTENU|TC-09|Ligne 36 : le débit doit être un entier strictement positif (-500) / Ligne 36 : débit « mille » non numérique (entier attendu)
+OBTENU|TC-01|9 sommets, 16 liaisons, 17 arcs, 6 services, bas {S1}, débit R1 = 1800
+OBTENU|TC-02|5 sommets, 6 liaisons, 6 arcs, 3 services, bas {B1, B2}
+OBTENU|TC-03|18 sommets, 40 liaisons, 43 arcs, 9 services, bas {V1, V2}, 0 avertissement
+OBTENU|TC-04|3 sommets, 2 arcs, avertissement : [Aucune remontée dans la section #REMONTEES : domaine chargé sans remontée.]
+OBTENU|TC-08|Ligne 36 : débit manquant (10 champs trouvés, 11 attendus pour une remontée)
+OBTENU|TC-05|NoSuchFileException : donnees/absent.txt
+OBTENU|TC-07|16 liaisons, [Ligne 41 : R6 ignorée, départ et arrivée identiques.] / 16 liaisons, [Ligne 34 : P12 ignorée, elle ne descend pas.] / 16 liaisons, [Ligne 41 : R6 ignorée, elle ne monte pas.]
+OBTENU|TA-02|R1, P2, P7 ; 20.2 min
+OBTENU|TA-04|ERR6 ; bloquant [niveau maximum BLEUE] ; secours R1, P2, R2, P3, R3 (40 min) ; avertissements 2
+OBTENU|TA-01|R1, P1, P7 ; 24.0 min ; 5300 m ; 1 remontée ; 2 descentes
+OBTENU|TA-03|S8 en 9 min (P4, P7), puis S1 en 16 min (P4, P7, P9, P11)
+OBTENU|TU-07|copie : niveau max NOIRE, exclus [TELESKI] ; départ : niveau max BLEUE, exclus [TELESKI]
+OBTENU|TA-06|inatteignables {S7} ; culs-de-sac {} ; fortement connexe false ; zones {S1, S2, S3, S4, S5, S6, S8, S9} {S7} ; bloquants débutant {} ; R3 OUVERT
+OBTENU|TA-07|culs-de-sac {S7} ; liaisons à fermer [R3]
+OBTENU|TA-08|zones {B1, H1} {B2, H2} {C1} ; culs-de-sac {C1} ; bloquants débutant {H2}
+OBTENU|TA-12|R1 nR=15 IS=0,88 ; R2 nR=20 IS=1,06 ; R3 nR=8 IS=0,94 ; R4 nR=8 IS=0,70 ; R5 nR=19 IS=1,34 ; N = 70, D = 7400
+OBTENU|TA-09|infini = 9201 ; chaînes [R1, P1, R2, P3, R3 : +900] ; flux 900 ; coupe {R3}
+OBTENU|TA-13|{R1, R2, R3, R4}
+OBTENU|TA-11|H2 : 2700 {T1, T2} ; C1 : 900 {T1} ; IS(T1) = 2,40, IS(T2) = 0,30 ; nR [4, 1], N = 5
+OBTENU|TA-14|Glacier : 1500 {R11} ; IS(R11) = 3,73 ; R11 critique = true
+OBTENU|D3|Jandri : 4300 {R1, R8} ; Pied Moutet : 1800 {R5} ; IS >= 1,2 : [R1 1,77, R5 1,38, R8 1,45, R11 3,73] ; critiques {R2, R5, R11, R13} ; fortement connexe true ; bloquants débutant [G3] ; V1 -> G3 : R1, R11, P19, R13 en 51 min
+OBTENU|TA-10|S9 : 1200 {R4} ; S2 : 1800 {R1} ; S3 : 1800 {R1} ; S4 : 1800 {R1} ; S5 : 1800 {R1} ; S6 : 1800 {R1} ; S8 : 1800 {R1} ; Altitude : 1800 {R1}
+OBTENU|TU-11|24 min ; 5300 m ; 1 remontée ; 2 descentes
+╷
+├─ JUnit Jupiter ✔
+│  ├─ FiltreArcsTest ✔
+│  │  ├─ TU-06 : poids de P2 avec les bosses évitées (malus H17) ✔
+│  │  └─ TU-05 : estUtilisable pour un skieur bleu avec TELESKI exclu ✔
+│  ├─ PisteTest ✔
+│  │  └─ TU-01 : durée d'une piste selon le niveau de l'usager (H19) ✔
+│  ├─ RechercheParcoursTest ✔
+│  │  └─ TA-05 : P4, parcours de 90 min avec retour en S1 (cas 5) ✔
+│  ├─ RemonteeTest ✔
+│  │  ├─ TU-02 : durée d'une remontée = montée + attente ✔
+│  │  └─ TU-10 : setDebit refuse 0 et -500, accepte 2000 (ERR12) ✔
+│  ├─ ArcTest ✔
+│  │  ├─ TU-04 : fermer R1 ferme aussi R1d ✔
+│  │  ├─ TU-09 : capacité de P1, R1, R1d (H24) ✔
+│  │  └─ TU-03 : redescente R1d sans temps d'attente (H16) ✔
+│  ├─ ControleurTest ✔
+│  │  ├─ TI-01 : chaîne complète de l'UC1 depuis les menus ✔
+│  │  ├─ TI-05 : chaîne complète de l'UC7 (analyse de saturation de S7) ✔
+│  │  ├─ TI-04 : actions du gestionnaire protégées par mot de passe ✔
+│  │  ├─ TI-02 : une erreur remonte jusqu'à la vue (arrivée S10) ✔
+│  │  ├─ Contrôle ERR1/ERR2 : le domaine précédent reste actif (TC-05, TC-06, TC-08) ✔
+│  │  └─ TI-03 : changement de domaine actif (D1 puis D2) ✔
+│  ├─ SauvegardeEtatTest ✔
+│  │  └─ TC-10 : export puis rechargement (H11, H28) ✔
+│  ├─ NiveauPisteTest ✔
+│  │  └─ TU-08 : ordre VERTE < BLEUE < ROUGE < NOIRE (compareTo) ✔
+│  ├─ ChargeurDomaineTest ✔
+│  │  ├─ TC-06 : erreurs de syntaxe E2a à E2f (ERR2, cas 6) ✔
+│  │  ├─ TC-09 : débit négatif et non numérique (E2h, E2i, ERR12) ✔
+│  │  ├─ TC-01 : chargement de D1 ✔
+│  │  ├─ TC-02 : chargement de D2 ✔
+│  │  ├─ TC-03 : chargement de D3 (2 Alpes simplifié) ✔
+│  │  ├─ TC-04 : section #REMONTEES vide (D0) ✔
+│  │  ├─ TC-08 : débit manquant, ancien format (E2g, ERR12) ✔
+│  │  ├─ TC-05 : fichier absent (ERR1) ✔
+│  │  └─ TC-07 : anomalies topologiques E3a à E3c (ERR3) ✔
+│  ├─ RechercheItineraireTest ✔
+│  │  ├─ TA-02 : P1 avec coefficient de niveau, skieur noir ✔
+│  │  ├─ TA-04 : P3, critère bloquant de S1 à S7 pour un skieur bleu (cas 2, ERR6) ✔
+│  │  ├─ TA-01 : P1, itinéraire S1 -> S8 pour un skieur bleu (cas 1) ✔
+│  │  └─ TA-03 : P2, salle hors-sac la plus proche de S5 (cas 3) ✔
+│  ├─ CriteresTest ✔
+│  │  └─ TU-07 : sansContrainte enlève le niveau max sans toucher l'original ✔
+│  ├─ AnalyseAccessibiliteTest ✔
+│  │  ├─ TA-06 : P5, simulation de la fermeture de R3 (cas 4) ✔
+│  │  ├─ TA-07 : P5, cul-de-sac après fermeture de P5 et P6 (ERR10) ✔
+│  │  └─ TA-08 : Kosaraju avec deux bas de station (D2) ✔
+│  ├─ AnalyseSaturationTest ✔
+│  │  ├─ TA-12 : indices de saturation sur D1 (H26) ✔
+│  │  ├─ TA-09 : P7, flux maximal de S1 vers S7 (D1) ✔
+│  │  ├─ TA-13 : remontées critiques de D1 ✔
+│  │  ├─ TA-11 : P7 avec super-source et IS sur D2 ✔
+│  │  ├─ TA-14 : goulot sur un grand domaine, secteur Glacier de D3 ✔
+│  │  ├─ Contrôle D3 : autres résultats attendus du L4 (VII.A) ✔
+│  │  └─ TA-10 : P7, autres cibles de D1 (S9 et S2 à S8 sauf S7, secteur Altitude) ✔
+│  └─ ItineraireTest ✔
+│     └─ TU-11 : totaux d'un itinéraire R1, P1, P7 ✔
+├─ JUnit Vintage ✔
+└─ JUnit Platform Suite ✔
+
+Test run finished after 302 ms
+[        17 containers found      ]
+[         0 containers skipped    ]
+[        17 containers started    ]
+[         0 containers aborted    ]
+[        17 containers successful ]
+[         0 containers failed     ]
+[        42 tests found           ]
+[         0 tests skipped         ]
+[        42 tests started         ]
+[         0 tests aborted         ]
+[        42 tests successful      ]
+[         0 tests failed          ]
+

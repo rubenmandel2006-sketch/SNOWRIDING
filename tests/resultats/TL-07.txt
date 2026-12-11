@@ -1,0 +1,49 @@
+Domaine « Domaine fictif SnowRide » chargé : 9 sommets, 16 liaisons (17 arcs), 6 services.
+
+==============================================================================
+  SNOWRIDE - SYSTÈME DE GESTION & NAVIGATION SKI
+  Domaine actif : Domaine fictif SnowRide (9 sommets | 11 pistes | 5 remontées)
+  État temps réel : 11/11 pistes ouvertes | 5/5 remontées | débit ouvert 7400 skieurs/h
+  [MENU PRINCIPAL]
+==============================================================================
+  1. Charger un domaine skiable (fichier)
+  2. Changer de domaine actif
+  3. Session USAGER (borne interactive)
+  4. Session GESTIONNAIRE (mot de passe)
+  0. Quitter l'application
+==============================================================================
+Votre choix : abc
+[!] Choix invalide « abc » : entrez le numéro d'une option (ERR11).
+Votre choix : 42
+[!] Choix 42 hors menu (ERR11).
+
+==============================================================================
+  SNOWRIDE - SYSTÈME DE GESTION & NAVIGATION SKI
+  Domaine actif : Domaine fictif SnowRide (9 sommets | 11 pistes | 5 remontées)
+  État temps réel : 11/11 pistes ouvertes | 5/5 remontées | débit ouvert 7400 skieurs/h
+  [MENU PRINCIPAL]
+==============================================================================
+  1. Charger un domaine skiable (fichier)
+  2. Changer de domaine actif
+  3. Session USAGER (borne interactive)
+  4. Session GESTIONNAIRE (mot de passe)
+  0. Quitter l'application
+==============================================================================
+Votre choix : 4
+Mot de passe gestionnaire : 1234
+[!] Mot de passe incorrect : accès gestionnaire refusé (ERR11).
+
+==============================================================================
+  SNOWRIDE - SYSTÈME DE GESTION & NAVIGATION SKI
+  Domaine actif : Domaine fictif SnowRide (9 sommets | 11 pistes | 5 remontées)
+  État temps réel : 11/11 pistes ouvertes | 5/5 remontées | débit ouvert 7400 skieurs/h
+  [MENU PRINCIPAL]
+==============================================================================
+  1. Charger un domaine skiable (fichier)
+  2. Changer de domaine actif
+  3. Session USAGER (borne interactive)
+  4. Session GESTIONNAIRE (mot de passe)
+  0. Quitter l'application
+==============================================================================
+Votre choix : 0
+Au revoir.

@@ -1,0 +1,28 @@
+// SnowRide - état exporté du domaine Domaine des cas limites
+#DOMAINE
+Domaine des cas limites
+#SECTEURS
+Nord
+Sud
+#SOMMETS
+// identifiant;nom;altitude;secteur;basStation
+B1;Front de neige Nord;1300;Nord;OUI
+H1;Sommet Nord;1900;Nord;NON
+C1;Combe isolée;1500;Nord;NON
+B2;Front de neige Sud;1250;Sud;OUI
+H2;Sommet Sud;1800;Sud;NON
+#PISTES
+// identifiant;nom;départ;arrivée;niveau;type;longueur;duréeNominale;damée;état
+P1;Piste du Nord;H1;B1;VERTE;DAMEE;1200;5;OUI;OUVERT
+P2;Transfrontalière;H1;H2;BLEUE;DAMEE;1500;6;OUI;OUVERT
+P3;Piste du Sud;H2;B2;ROUGE;DAMEE;1100;4;OUI;OUVERT
+P4;La Combe;H1;C1;NOIRE;BOSSES;600;3;NON;OUVERT
+#REMONTEES
+// identifiant;nom;départ;arrivée;type;longueur;duréeMontée;tempsAttente;descenteAutorisée;état;débit
+T1;Téléski du Nord;B1;H1;TELESKI;1000;5;2;NON;OUVERT;900
+T2;Télésiège du Sud;B2;H2;TELESIEGE;1200;6;3;NON;OUVERT;1800
+#SERVICES
+// sommet;type;nom;état
+B1;SANITAIRES;Sanitaires Nord;OUVERT
+B1;SALLE_HORS_SAC;Salle hors-sac Nord;OUVERT
+B2;SANITAIRES;Sanitaires Sud;FERME

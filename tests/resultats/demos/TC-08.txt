@@ -1,0 +1,32 @@
+Domaine « Domaine fictif SnowRide » chargé : 9 sommets, 16 liaisons (17 arcs), 6 services.
+
+==============================================================================
+  SNOWRIDE - SYSTÈME DE GESTION & NAVIGATION SKI
+  Domaine actif : Domaine fictif SnowRide (9 sommets | 11 pistes | 5 remontées)
+  État temps réel : 11/11 pistes ouvertes | 5/5 remontées | débit ouvert 7400 skieurs/h
+  [MENU PRINCIPAL]
+==============================================================================
+  1. Charger un domaine skiable (fichier)
+  2. Changer de domaine actif
+  3. Session USAGER (borne interactive)
+  4. Session GESTIONNAIRE (mot de passe)
+  0. Quitter l'application
+==============================================================================
+Votre choix : 1
+Chemin du fichier (ex. donnees/domaine_fictif.txt) : donnees/E2g_debit_manquant.txt
+[!] Chargement annulé (ERR2) - Ligne 36 : débit manquant (10 champs trouvés, 11 attendus pour une remontée). Le domaine « Domaine fictif SnowRide » reste actif.
+
+==============================================================================
+  SNOWRIDE - SYSTÈME DE GESTION & NAVIGATION SKI
+  Domaine actif : Domaine fictif SnowRide (9 sommets | 11 pistes | 5 remontées)
+  État temps réel : 11/11 pistes ouvertes | 5/5 remontées | débit ouvert 7400 skieurs/h
+  [MENU PRINCIPAL]
+==============================================================================
+  1. Charger un domaine skiable (fichier)
+  2. Changer de domaine actif
+  3. Session USAGER (borne interactive)
+  4. Session GESTIONNAIRE (mot de passe)
+  0. Quitter l'application
+==============================================================================
+Votre choix : 0
+Au revoir.

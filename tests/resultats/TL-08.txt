@@ -1,0 +1,95 @@
+Domaine « Domaine sans remontée » chargé : 3 sommets, 2 liaisons (2 arcs), 0 services.
+[!] Avertissement : Aucune remontée dans la section #REMONTEES : domaine chargé sans remontée.
+
+==============================================================================
+  SNOWRIDE - SYSTÈME DE GESTION & NAVIGATION SKI
+  Domaine actif : Domaine sans remontée (3 sommets | 2 pistes | 0 remontées)
+  État temps réel : 2/2 pistes ouvertes | 0/0 remontées | débit ouvert 0 skieurs/h
+  [MENU PRINCIPAL]
+==============================================================================
+  1. Charger un domaine skiable (fichier)
+  2. Changer de domaine actif
+  3. Session USAGER (borne interactive)
+  4. Session GESTIONNAIRE (mot de passe)
+  0. Quitter l'application
+==============================================================================
+Votre choix : 4
+Mot de passe gestionnaire : snowride
+Connexion gestionnaire réussie.
+[!] ALERTE BORNE ISOLÉE (ERR7) : aucun arc sortant ouvert depuis S1 Bas de station (1200 m). Poste de secours : aucun ouvert.
+
+==============================================================================
+  SNOWRIDE - SYSTÈME DE GESTION & NAVIGATION SKI
+  Domaine actif : Domaine sans remontée (3 sommets | 2 pistes | 0 remontées)
+  État temps réel : 2/2 pistes ouvertes | 0/0 remontées | débit ouvert 0 skieurs/h
+  [PROFIL : POSTE GESTIONNAIRE - Position : S1 Bas de station (1200 m)]
+==============================================================================
+  1. Consulter l'état des pistes, remontées et services
+  2. Rechercher un itinéraire (A -> B)
+  3. Rechercher le service ouvert le plus proche
+  4. Rechercher un parcours de glisse
+  5. Paramétrer mes critères [Usager BLEUE | Niveau max NOIRE | Critère DUREE]
+  6. Changer de borne usager
+  ------------------------------------------------------------
+  7. Ouvrir / fermer une piste ou une remontée
+  8. Ouvrir / fermer un service
+  9. Modifier un temps d'attente
+  10. Modifier le débit d'une remontée
+  11. Simuler une fermeture (étude d'accessibilité)
+  12. Analyser la saturation d'un sommet ou d'un secteur
+  13. Exporter l'état du domaine
+  14. Réinitialiser le domaine (recharger le fichier)
+  0. Déconnexion
+==============================================================================
+Votre choix : 12
+Zone à étudier (identifiant de sommet ou nom de secteur) : S2
+Fermetures à simuler pour comparer avant / après (vide = aucune) : 
+
+=== Rapport de saturation (UC7) - zone S2 Sommet (1500 m) ===
+Flux maximal depuis les bas de station : 0 skieurs/h
+Coupe minimale : aucune
+Remontées critiques : aucune
+Goulots d'étranglement (au moins un indicateur, H26) :
+  aucun
+  ! Aucune remontée ouverte dans le domaine : pas d'indice de saturation.
+  ! Flux nul : la zone est inatteignable depuis les bas de station.
+
+==============================================================================
+  SNOWRIDE - SYSTÈME DE GESTION & NAVIGATION SKI
+  Domaine actif : Domaine sans remontée (3 sommets | 2 pistes | 0 remontées)
+  État temps réel : 2/2 pistes ouvertes | 0/0 remontées | débit ouvert 0 skieurs/h
+  [PROFIL : POSTE GESTIONNAIRE - Position : S1 Bas de station (1200 m)]
+==============================================================================
+  1. Consulter l'état des pistes, remontées et services
+  2. Rechercher un itinéraire (A -> B)
+  3. Rechercher le service ouvert le plus proche
+  4. Rechercher un parcours de glisse
+  5. Paramétrer mes critères [Usager BLEUE | Niveau max NOIRE | Critère DUREE]
+  6. Changer de borne usager
+  ------------------------------------------------------------
+  7. Ouvrir / fermer une piste ou une remontée
+  8. Ouvrir / fermer un service
+  9. Modifier un temps d'attente
+  10. Modifier le débit d'une remontée
+  11. Simuler une fermeture (étude d'accessibilité)
+  12. Analyser la saturation d'un sommet ou d'un secteur
+  13. Exporter l'état du domaine
+  14. Réinitialiser le domaine (recharger le fichier)
+  0. Déconnexion
+==============================================================================
+Votre choix : 0
+
+==============================================================================
+  SNOWRIDE - SYSTÈME DE GESTION & NAVIGATION SKI
+  Domaine actif : Domaine sans remontée (3 sommets | 2 pistes | 0 remontées)
+  État temps réel : 2/2 pistes ouvertes | 0/0 remontées | débit ouvert 0 skieurs/h
+  [MENU PRINCIPAL]
+==============================================================================
+  1. Charger un domaine skiable (fichier)
+  2. Changer de domaine actif
+  3. Session USAGER (borne interactive)
+  4. Session GESTIONNAIRE (mot de passe)
+  0. Quitter l'application
+==============================================================================
+Votre choix : 0
+Au revoir.

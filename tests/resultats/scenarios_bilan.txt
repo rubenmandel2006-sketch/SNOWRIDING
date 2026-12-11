@@ -1,0 +1,24 @@
+TF-01|OK|UC1 : itinéraire S1 -> S8 pour un skieur bleu|
+TF-02|OK|UC2 : parcours de 90 min avec retour en S1|
+TF-03|OK|UC3 : simulation de R3 puis validation, puis S1 -> S7|
+TF-04|OK|UC4 : consultation du secteur Altitude|
+TF-05|OK|UC5 : charger D2, changer de domaine, exporter, recharger l'export, charger E2g|
+TF-06|OK|UC6 : S1 -> S7, usager rouge, TELESKI exclu|
+TF-07|OK|UC7 : analyse de saturation de S7, puis avec R3 fermée en simulation|
+TF-08|OK|EF11 : débit de R5 « abc », « -5 » puis « 2000 »|
+TL-01|OK|Départ = arrivée (ERR4)|
+TL-02|OK|Aucun chemin B2 -> B1 (ERR5, D2)|
+TL-03|OK|Combinaison de critères trop restrictive (ERR6)|
+TL-04|OK|Borne isolée après fermeture de R1 (ERR7)|
+TL-05|OK|Parcours avec retour depuis C1 (ERR8, D2)|
+TL-06|OK|Objectif trop petit depuis B1, 10 min (ERR9, D2)|
+TL-07|OK|Saisies invalides au menu et mauvais mot de passe (ERR11)|
+TL-08|OK|Analyse de saturation sur un domaine sans remontée (D0)|
+TL-09|OK|Zone qui contient un bas de station (S1, secteur Village)|
+TM-01|OK|Fermer P7 change l'itinéraire S1 -> S8 (critères par défaut)|
+TM-02|OK|Fermer R1 : aucun chemin, borne isolée, flux vers S3 nul|
+TM-03|OK|Temps d'attente de R1 : 5 -> 15|
+TM-04|OK|Fermer puis rouvrir R3 : flux vers S7|
+TM-05|OK|Débit de R5 : 1500 -> 2000, effet sur les IS|
+TM-06|OK|Simulation de R3 non validée|
+TOTAL|23/23

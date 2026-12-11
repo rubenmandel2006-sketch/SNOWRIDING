@@ -1,0 +1,65 @@
+Domaine « Domaine des cas limites » chargé : 5 sommets, 6 liaisons (6 arcs), 3 services.
+
+==============================================================================
+  SNOWRIDE - SYSTÈME DE GESTION & NAVIGATION SKI
+  Domaine actif : Domaine des cas limites (5 sommets | 4 pistes | 2 remontées)
+  État temps réel : 4/4 pistes ouvertes | 2/2 remontées | débit ouvert 2700 skieurs/h
+  [MENU PRINCIPAL]
+==============================================================================
+  1. Charger un domaine skiable (fichier)
+  2. Changer de domaine actif
+  3. Session USAGER (borne interactive)
+  4. Session GESTIONNAIRE (mot de passe)
+  0. Quitter l'application
+==============================================================================
+Votre choix : 3
+
+==============================================================================
+  SNOWRIDE - SYSTÈME DE GESTION & NAVIGATION SKI
+  Domaine actif : Domaine des cas limites (5 sommets | 4 pistes | 2 remontées)
+  État temps réel : 4/4 pistes ouvertes | 2/2 remontées | débit ouvert 2700 skieurs/h
+  [PROFIL : BORNE USAGER - Position : B1 Front de neige Nord (1300 m)]
+==============================================================================
+  1. Consulter l'état des pistes, remontées et services
+  2. Rechercher un itinéraire (A -> B)
+  3. Rechercher le service ouvert le plus proche
+  4. Rechercher un parcours de glisse
+  5. Paramétrer mes critères [Usager BLEUE | Niveau max NOIRE | Critère DUREE]
+  6. Changer de borne usager
+  0. Retour au menu principal
+==============================================================================
+Votre choix : 2
+Départ (identifiant, vide = borne B1) : B2
+Arrivée (identifiant) : B1
+[!] ERR5 : Aucun chemin ouvert de B2 à B1, même sans critère (coupure du domaine). Points accessibles depuis le départ : B2, H2.
+
+==============================================================================
+  SNOWRIDE - SYSTÈME DE GESTION & NAVIGATION SKI
+  Domaine actif : Domaine des cas limites (5 sommets | 4 pistes | 2 remontées)
+  État temps réel : 4/4 pistes ouvertes | 2/2 remontées | débit ouvert 2700 skieurs/h
+  [PROFIL : BORNE USAGER - Position : B1 Front de neige Nord (1300 m)]
+==============================================================================
+  1. Consulter l'état des pistes, remontées et services
+  2. Rechercher un itinéraire (A -> B)
+  3. Rechercher le service ouvert le plus proche
+  4. Rechercher un parcours de glisse
+  5. Paramétrer mes critères [Usager BLEUE | Niveau max NOIRE | Critère DUREE]
+  6. Changer de borne usager
+  0. Retour au menu principal
+==============================================================================
+Votre choix : 0
+
+==============================================================================
+  SNOWRIDE - SYSTÈME DE GESTION & NAVIGATION SKI
+  Domaine actif : Domaine des cas limites (5 sommets | 4 pistes | 2 remontées)
+  État temps réel : 4/4 pistes ouvertes | 2/2 remontées | débit ouvert 2700 skieurs/h
+  [MENU PRINCIPAL]
+==============================================================================
+  1. Charger un domaine skiable (fichier)
+  2. Changer de domaine actif
+  3. Session USAGER (borne interactive)
+  4. Session GESTIONNAIRE (mot de passe)
+  0. Quitter l'application
+==============================================================================
+Votre choix : 0
+Au revoir.

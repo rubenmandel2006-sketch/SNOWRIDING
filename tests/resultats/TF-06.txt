@@ -1,0 +1,103 @@
+Domaine « Domaine fictif SnowRide » chargé : 9 sommets, 16 liaisons (17 arcs), 6 services.
+
+==============================================================================
+  SNOWRIDE - SYSTÈME DE GESTION & NAVIGATION SKI
+  Domaine actif : Domaine fictif SnowRide (9 sommets | 11 pistes | 5 remontées)
+  État temps réel : 11/11 pistes ouvertes | 5/5 remontées | débit ouvert 7400 skieurs/h
+  [MENU PRINCIPAL]
+==============================================================================
+  1. Charger un domaine skiable (fichier)
+  2. Changer de domaine actif
+  3. Session USAGER (borne interactive)
+  4. Session GESTIONNAIRE (mot de passe)
+  0. Quitter l'application
+==============================================================================
+Votre choix : 3
+
+==============================================================================
+  SNOWRIDE - SYSTÈME DE GESTION & NAVIGATION SKI
+  Domaine actif : Domaine fictif SnowRide (9 sommets | 11 pistes | 5 remontées)
+  État temps réel : 11/11 pistes ouvertes | 5/5 remontées | débit ouvert 7400 skieurs/h
+  [PROFIL : BORNE USAGER - Position : S1 Bas de station (1200 m)]
+==============================================================================
+  1. Consulter l'état des pistes, remontées et services
+  2. Rechercher un itinéraire (A -> B)
+  3. Rechercher le service ouvert le plus proche
+  4. Rechercher un parcours de glisse
+  5. Paramétrer mes critères [Usager BLEUE | Niveau max NOIRE | Critère DUREE]
+  6. Changer de borne usager
+  0. Retour au menu principal
+==============================================================================
+Votre choix : 5
+--- Paramétrer mes critères (UC6) ---
+Votre niveau [1 VERTE, 2 BLEUE, 3 ROUGE, 4 NOIRE] : 3
+Niveau maximum autorisé [1 VERTE, 2 BLEUE, 3 ROUGE, 4 NOIRE] : 4
+Niveau préféré [0 aucun, 1 VERTE, 2 BLEUE, 3 ROUGE, 4 NOIRE] : 0
+Types de remontée à EXCLURE (ex. TELESKI,TAPIS ; vide = aucun) : TELESKI
+Types de piste à EXCLURE (ex. BOSSES ; vide = aucun) : 
+Types de piste à ÉVITER, malus x1,5 (vide = aucun) : 
+Types de remontée à ÉVITER, malus x1,5 (vide = aucun) : 
+Critère à optimiser [1 DUREE, 2 DISTANCE, 3 NB_REMONTEES] : 1
+Critères enregistrés : Usager ROUGE | Niveau max NOIRE | Exclus TELESKI | Critère DUREE
+
+==============================================================================
+  SNOWRIDE - SYSTÈME DE GESTION & NAVIGATION SKI
+  Domaine actif : Domaine fictif SnowRide (9 sommets | 11 pistes | 5 remontées)
+  État temps réel : 11/11 pistes ouvertes | 5/5 remontées | débit ouvert 7400 skieurs/h
+  [PROFIL : BORNE USAGER - Position : S1 Bas de station (1200 m)]
+==============================================================================
+  1. Consulter l'état des pistes, remontées et services
+  2. Rechercher un itinéraire (A -> B)
+  3. Rechercher le service ouvert le plus proche
+  4. Rechercher un parcours de glisse
+  5. Paramétrer mes critères [Usager ROUGE | Niveau max NOIRE | Exclus TELESKI | Critère DUREE]
+  6. Changer de borne usager
+  0. Retour au menu principal
+==============================================================================
+Votre choix : 2
+Départ (identifiant, vide = borne S1) : S1
+Arrivée (identifiant) : S7
+[!] ERR6 : Aucun chemin avec vos critères. Critère(s) bloquant(s) : TELESKI exclu.
+Chemin de secours proposé, à vos risques (voir avertissements) :
+
+=== Itinéraire S1 (Bas de station) -> S7 (Haut du Glacier) ===
+Critères : Usager ROUGE | Niveau max NOIRE | Critère DUREE
+  N°  Arc   Nom                      Type                     Durée   Cumul
+  1   R1    Télécabine Grand Pic     TELECABINE                13,0    13,0
+  2   P2    Le Couloir               piste NOIRE BOSSES         3,6    16,6
+  3   R2    Télésiège Marmottes      TELESIEGE                  9,0    25,6
+  4   P3    La Combe                 piste ROUGE DAMEE          4,5    30,1
+  5   R3    Téléski Glacier          TELESKI                    9,0    39,1
+  Total : 39,1 min | 6800 m | 3 remontée(s) | 2 descente(s)
+  ! Avertissement : R3 (TELESKI) ne respecte pas vos critères.
+
+==============================================================================
+  SNOWRIDE - SYSTÈME DE GESTION & NAVIGATION SKI
+  Domaine actif : Domaine fictif SnowRide (9 sommets | 11 pistes | 5 remontées)
+  État temps réel : 11/11 pistes ouvertes | 5/5 remontées | débit ouvert 7400 skieurs/h
+  [PROFIL : BORNE USAGER - Position : S1 Bas de station (1200 m)]
+==============================================================================
+  1. Consulter l'état des pistes, remontées et services
+  2. Rechercher un itinéraire (A -> B)
+  3. Rechercher le service ouvert le plus proche
+  4. Rechercher un parcours de glisse
+  5. Paramétrer mes critères [Usager ROUGE | Niveau max NOIRE | Exclus TELESKI | Critère DUREE]
+  6. Changer de borne usager
+  0. Retour au menu principal
+==============================================================================
+Votre choix : 0
+
+==============================================================================
+  SNOWRIDE - SYSTÈME DE GESTION & NAVIGATION SKI
+  Domaine actif : Domaine fictif SnowRide (9 sommets | 11 pistes | 5 remontées)
+  État temps réel : 11/11 pistes ouvertes | 5/5 remontées | débit ouvert 7400 skieurs/h
+  [MENU PRINCIPAL]
+==============================================================================
+  1. Charger un domaine skiable (fichier)
+  2. Changer de domaine actif
+  3. Session USAGER (borne interactive)
+  4. Session GESTIONNAIRE (mot de passe)
+  0. Quitter l'application
+==============================================================================
+Votre choix : 0
+Au revoir.
